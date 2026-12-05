@@ -1,0 +1,1886 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vol 19 · 5 décembre 1945 · chronologie d’une disparition</title>
+<meta name="description" content="Chronologie interactive de la disparition du vol 19 : cinq torpilleurs TBM Avenger et un hydravion de sauvetage PBM-5, le 5 décembre 1945, au large de la Floride. Sans mystique — seulement des documents, des conversations radio et des hypothèses.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --abyss:#05161d;
+  --deep:#08222c;
+  --hull:#0b2b37;
+  --panel:#0d2f3c;
+  --panel-2:#103a49;
+  --rule:#1b4c5e;
+  --rule-soft:#153c4b;
+  --text:#cfe3e9;
+  --muted:#7fa0ad;
+  --dim:#5b7d8b;
+  --brass:#c9a058;
+  --brass-hi:#eac174;
+  --amber:#f2a52a;
+  --signal:#d1452f;
+  --green:#67c9a3;
+  --paper:#e7e0cd;
+  --paper-ink:#1d2a2d;
+  --display:'Oswald','Arial Narrow',Impact,sans-serif;
+  --body:'IBM Plex Sans','Helvetica Neue',Arial,sans-serif;
+  --mono:'IBM Plex Mono','SFMono-Regular',Consolas,monospace;
+  --sh-1:0 1px 0 rgba(255,255,255,.04), 0 12px 30px -18px rgba(0,0,0,.9);
+  --sh-2:0 30px 70px -40px rgba(0,0,0,.95);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--abyss);color:var(--text);
+  font-family:var(--body);font-size:16px;line-height:1.62;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+h1,h2,h3,h4{font-family:var(--display);font-weight:600;line-height:.98;letter-spacing:.01em;margin:0}
+p{margin:0 0 1em}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:var(--brass-hi);text-decoration:none;border-bottom:1px solid rgba(201,160,88,.35)}
+a:hover{color:#fff;border-color:#fff}
+::selection{background:rgba(242,165,42,.32)}
+
+/* ---------- ambient background layers ---------- */
+#bg{position:fixed;inset:0;z-index:0;pointer-events:none}
+#bg .sea{position:absolute;inset:0;
+  background:
+    radial-gradient(120% 80% at 50% -10%, #114355 0%, rgba(9,32,42,0) 62%),
+    radial-gradient(90% 60% at 12% 108%, rgba(201,160,88,.10) 0%, rgba(0,0,0,0) 60%),
+    linear-gradient(180deg,#061a23 0%,#05161d 45%,#04121a 100%);
+}
+#bg .chart{position:absolute;inset:0;opacity:.5;
+  background-image:
+    repeating-linear-gradient(0deg, rgba(105,175,196,.09) 0 1px, transparent 1px 96px),
+    repeating-linear-gradient(90deg, rgba(105,175,196,.09) 0 1px, transparent 1px 96px);
+  mask-image:radial-gradient(85% 70% at 50% 30%, #000 20%, transparent 85%);
+}
+#bg .rhumb{position:absolute;inset:-25% -10%;opacity:.16;
+  background:repeating-linear-gradient(63deg, rgba(201,160,88,.5) 0 1px, transparent 1px 210px),
+             repeating-linear-gradient(-52deg, rgba(103,201,163,.35) 0 1px, transparent 1px 260px);
+  mask-image:radial-gradient(70% 60% at 60% 12%, #000, transparent 78%);
+  animation:driftgrid 90s linear infinite;
+}
+@keyframes driftgrid{to{transform:translate3d(-60px,40px,0)}}
+#bg canvas{position:absolute;inset:0;width:100%;height:100%;opacity:.5}
+#bg .noise{position:absolute;inset:0;mix-blend-mode:overlay;opacity:.32;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/></filter><rect width='140' height='140' filter='url(%23n)' opacity='.5'/></svg>");
+}
+#bg .vig{position:absolute;inset:0;box-shadow:inset 0 0 260px 90px rgba(2,10,14,.85)}
+
+/* ---------- shell ---------- */
+.shell{position:relative;z-index:1}
+.hdr{position:sticky;top:0;z-index:60;backdrop-filter:blur(9px);
+  background:linear-gradient(180deg,rgba(5,18,25,.96),rgba(5,18,25,.72));
+  border-bottom:1px solid var(--rule-soft)}
+.hdr-in{max-width:1360px;margin:0 auto;padding:12px 20px 0;display:flex;gap:22px;align-items:flex-end;flex-wrap:wrap}
+.brand{display:flex;gap:12px;align-items:center;margin-right:auto;padding-bottom:12px}
+.brand svg{flex:0 0 auto;opacity:.92}
+.brand b{font-family:var(--display);font-size:19px;letter-spacing:.22em;font-weight:600;display:block;line-height:1}
+.brand span{font-family:var(--mono);font-size:10px;letter-spacing:.2em;color:var(--dim);text-transform:uppercase}
+nav.tabs{display:flex;gap:2px;flex-wrap:wrap}
+nav.tabs button{
+  position:relative;padding:10px 14px 12px;font-family:var(--display);font-weight:500;
+  font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);transition:color .25s
+}
+nav.tabs button .idx{font-family:var(--mono);font-size:9px;color:rgba(127,160,173,.5);margin-right:7px}
+nav.tabs button:hover{color:var(--text)}
+nav.tabs button::after{content:"";position:absolute;left:12px;right:12px;bottom:6px;height:2px;background:var(--amber);
+  transform:scaleX(0);transform-origin:left;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+nav.tabs button[aria-selected="true"]{color:#fff}
+nav.tabs button[aria-selected="true"]::after{transform:scaleX(1)}
+.hdr-clock{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;color:var(--dim);padding-bottom:14px;white-space:nowrap}
+.hdr-clock i{color:var(--signal);font-style:normal}
+#progress{height:2px;background:linear-gradient(90deg,var(--amber),var(--brass) 60%,var(--green));width:0;transition:width .12s linear}
+
+main{max-width:1360px;margin:0 auto;padding:0 20px 90px}
+.page{display:none;padding:44px 0 10px}
+.page.on{display:block}
+.reveal{opacity:0;transform:translateY(26px)}
+.reveal.in{opacity:1;transform:none;transition:opacity .7s ease var(--d,0ms),transform .8s cubic-bezier(.2,.8,.2,1) var(--d,0ms)}
+
+.kicker{font-family:var(--mono);font-size:10.5px;letter-spacing:.28em;text-transform:uppercase;color:var(--brass);margin-bottom:14px}
+h2.sec{font-size:clamp(30px,4.4vw,58px);letter-spacing:.005em;text-transform:uppercase}
+h2.sec em{font-style:normal;color:var(--brass-hi);font-weight:300}
+.sec-note{max-width:64ch;color:var(--muted);margin-top:14px}
+.head-row{display:flex;gap:30px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;border-bottom:1px solid var(--rule-soft);padding-bottom:22px;margin-bottom:30px}
+
+/* ---------- HERO / instrument deck ---------- */
+.deck{display:grid;gap:26px;grid-template-columns:1fr}
+@media(min-width:1020px){.deck{grid-template-columns:1.05fr .95fr;align-items:start}}
+.title{font-size:clamp(64px,14vw,168px);font-weight:700;letter-spacing:-.01em;line-height:.84;text-transform:uppercase}
+.title small{display:block;font-size:clamp(15px,2.3vw,27px);font-weight:300;letter-spacing:.32em;color:var(--brass-hi);line-height:1.5;margin-top:16px}
+.lede{font-size:clamp(16px,1.6vw,19.5px);color:#b9d3db;max-width:52ch;margin-top:18px}
+.lede b{color:#fff;font-weight:600}
+.stamp{display:inline-flex;gap:9px;align-items:center;border:1px solid rgba(209,69,47,.5);color:#f0a494;
+  padding:6px 11px;font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;border-radius:2px;
+  background:rgba(209,69,47,.08)}
+.stamp i{width:6px;height:6px;border-radius:50%;background:var(--signal);box-shadow:0 0 0 0 rgba(209,69,47,.7);animation:ping 2.4s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 9px rgba(209,69,47,0)}100%{box-shadow:0 0 0 0 rgba(209,69,47,0)}}
+.stats{display:flex;flex-wrap:wrap;gap:1px;margin-top:30px;background:var(--rule-soft);border:1px solid var(--rule-soft)}
+.stat{flex:1 1 120px;padding:14px 16px 15px;background:rgba(8,32,41,.72);min-width:112px;transition:background .3s}
+.stat:hover{background:rgba(16,58,73,.9)}
+.stat b{display:block;font-family:var(--display);font-size:34px;font-weight:600;line-height:1;color:#fff}
+.stat b.warn{color:var(--signal)}
+.stat b.gold{color:var(--brass-hi)}
+.stat span{font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);display:block;margin-top:7px}
+.disc{margin-top:26px;border-left:2px solid var(--brass);padding:2px 0 2px 16px;color:var(--muted);font-size:14.5px;max-width:56ch}
+.disc b{color:var(--text)}
+
+.instrument{border:1px solid var(--rule);background:linear-gradient(160deg,rgba(17,60,75,.7),rgba(6,26,34,.9));
+  box-shadow:var(--sh-2);position:relative;overflow:hidden}
+.instrument::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(0deg,rgba(0,0,0,.16) 0 2px,transparent 2px 4px);opacity:.5}
+.inst-top{display:flex;align-items:center;gap:12px;padding:11px 14px;border-bottom:1px solid var(--rule-soft);
+  font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim)}
+.leds{display:flex;gap:5px;margin-left:auto}
+.leds i{width:7px;height:7px;border-radius:50%;background:#1d4453}
+.leds i.on{background:var(--amber);box-shadow:0 0 8px rgba(242,165,42,.8)}
+.leds i.grn{background:var(--green);box-shadow:0 0 8px rgba(103,201,163,.7)}
+.scope-wrap{display:grid;grid-template-columns:1fr;gap:0}
+@media(min-width:560px){.scope-wrap{grid-template-columns:1.25fr .75fr}}
+#scope{display:block;width:100%;height:auto;background:radial-gradient(70% 70% at 50% 45%,#07242e,#04141b)}
+.gauge-col{border-left:1px solid var(--rule-soft);padding:14px;display:grid;gap:14px;align-content:start}
+@media(max-width:559px){.gauge-col{border-left:0;border-top:1px solid var(--rule-soft);grid-template-columns:repeat(2,1fr)}}
+.gauge{border:1px solid var(--rule-soft);padding:10px 11px 9px;background:rgba(4,18,24,.6)}
+.gauge h4{font-family:var(--mono);font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);font-weight:400}
+.gauge .val{font-family:var(--display);font-size:26px;font-weight:600;line-height:1.1;color:var(--brass-hi)}
+.gauge .val.red{color:#ff8a72}
+.gauge .sub{font-family:var(--mono);font-size:9.5px;color:var(--muted);letter-spacing:.08em}
+.dial{width:100%;height:78px;display:block}
+.bar{height:7px;background:#0d2b36;border:1px solid var(--rule-soft);margin-top:8px;position:relative;overflow:hidden}
+.bar i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,var(--green),var(--amber) 62%,var(--signal));width:100%;transition:clip-path .6s ease}
+.radio{border-top:1px solid var(--rule-soft);padding:13px 14px 15px;background:rgba(3,14,19,.55)}
+.radio .line{font-family:var(--mono);font-size:12.5px;line-height:1.7;color:#cfe3e9;min-height:3.4em}
+.radio .who{color:var(--amber);letter-spacing:.14em}
+.radio .orig{color:var(--dim);font-size:11.5px;display:block;margin-top:6px}
+.cursor{display:inline-block;width:8px;background:var(--amber);animation:blink 1s steps(2) infinite;height:1.05em;vertical-align:-2px}
+@keyframes blink{50%{opacity:0}}
+.scrub{padding:12px 14px 16px;border-top:1px solid var(--rule-soft);display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.scrub input[type=range]{flex:1 1 220px;-webkit-appearance:none;appearance:none;height:26px;background:transparent;cursor:grab}
+.scrub input[type=range]:active{cursor:grabbing}
+.scrub input[type=range]::-webkit-slider-runnable-track{height:3px;background:linear-gradient(90deg,var(--brass) var(--fill,0%),#154050 var(--fill,0%))}
+.scrub input[type=range]::-moz-range-track{height:3px;background:#154050}
+.scrub input[type=range]::-moz-range-progress{height:3px;background:var(--brass)}
+.scrub input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;margin-top:-6.5px;border-radius:50%;
+  background:radial-gradient(circle at 34% 32%,#ffe6b4,var(--brass));border:1px solid #7a5c22;box-shadow:0 0 12px rgba(242,165,42,.55)}
+.scrub input[type=range]::-moz-range-thumb{width:15px;height:15px;border:1px solid #7a5c22;border-radius:50%;background:var(--brass)}
+.tclock{font-family:var(--display);font-size:30px;font-weight:500;letter-spacing:.06em;color:#fff;min-width:2.6ch}
+.btn{border:1px solid var(--brass);color:var(--brass-hi);padding:9px 14px;font-family:var(--mono);font-size:10.5px;
+  letter-spacing:.16em;text-transform:uppercase;background:rgba(201,160,88,.07);transition:.25s;border-radius:1px}
+.btn:hover{background:var(--brass);color:#06181f;box-shadow:0 0 26px -6px rgba(201,160,88,.8)}
+.btn.solid{background:var(--brass);color:#06181f}
+.btn.solid:hover{background:var(--brass-hi)}
+.btn.ghost{border-color:var(--rule);color:var(--muted);background:none}
+.btn.ghost:hover{border-color:var(--text);color:#fff;background:rgba(255,255,255,.05);box-shadow:none}
+.btn[aria-pressed="true"]{background:var(--amber);color:#08202a;border-color:var(--amber)}
+
+/* ---------- TIMELINE ---------- */
+.tl-bar{display:flex;gap:14px;align-items:center;flex-wrap:wrap;border:1px solid var(--rule-soft);
+  background:rgba(8,30,39,.72);padding:11px 13px;margin-bottom:6px}
+.seg{display:flex;border:1px solid var(--rule);overflow:hidden}
+.seg button{padding:8px 15px;font-family:var(--mono);font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);transition:.2s}
+.seg button[aria-pressed="true"]{background:var(--brass);color:#06181f}
+.seg button:hover:not([aria-pressed="true"]){color:#fff;background:rgba(255,255,255,.06)}
+.tl-bar .spacer{margin-left:auto}
+.counter{font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:.12em}
+.counter b{color:#fff;font-weight:500}
+.rail-wrap{position:relative;margin-top:14px}
+.rail-wrap::before,.rail-wrap::after{content:"";position:absolute;top:0;bottom:0;width:44px;z-index:3;pointer-events:none}
+.rail-wrap::before{left:0;background:linear-gradient(90deg,var(--abyss),rgba(5,22,29,0))}
+.rail-wrap::after{right:0;background:linear-gradient(-90deg,var(--abyss),rgba(5,22,29,0))}
+#rail{display:flex;gap:0;overflow-x:auto;overflow-y:hidden;padding:30px 40px 26px;scroll-behavior:smooth;cursor:grab;
+  scrollbar-width:thin;scrollbar-color:var(--rule) transparent}
+#rail.drag{cursor:grabbing;scroll-behavior:auto;user-select:none}
+#rail::-webkit-scrollbar{height:8px}
+#rail::-webkit-scrollbar-thumb{background:var(--rule);border-radius:0}
+#rail::-webkit-scrollbar-track{background:rgba(255,255,255,.03)}
+.axis{position:relative;flex:0 0 auto;width:238px;border-left:1px solid var(--rule-soft)}
+.axis:last-child{border-right:1px solid var(--rule-soft)}
+.axis .tick{position:absolute;left:-4px;top:14px;width:8px;height:8px;transform:rotate(45deg);
+  background:var(--hull);border:1px solid var(--brass);transition:.3s}
+.axis .stem{position:absolute;left:0;top:0;bottom:0;width:1px;background:linear-gradient(180deg,transparent,var(--rule-soft) 22%,var(--rule-soft) 78%,transparent)}
+.axis .tm{font-family:var(--mono);font-size:15px;letter-spacing:.06em;color:var(--brass-hi);padding:26px 16px 0;font-weight:500}
+.axis .cat{font-family:var(--mono);font-size:8.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim);padding:6px 16px 0}
+.axis .bd{padding:10px 16px 0}
+.axis .bd h3{font-size:19px;font-weight:500;line-height:1.12;letter-spacing:.005em;color:#eaf5f8}
+.axis .bd p{font-size:12.6px;line-height:1.5;color:var(--muted);margin:8px 0 0}
+.axis .bd .more{margin-top:11px;font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;color:var(--brass);text-transform:uppercase}
+.axis:hover .tick{background:var(--amber);box-shadow:0 0 14px rgba(242,165,42,.9);transform:rotate(45deg) scale(1.25)}
+.axis:hover{background:linear-gradient(180deg,rgba(201,160,88,.07),transparent 70%)}
+.axis:hover .bd h3{color:#fff}
+.axis.read .tick{background:var(--green);border-color:var(--green);box-shadow:0 0 10px rgba(103,201,163,.6)}
+.axis.active{background:linear-gradient(180deg,rgba(242,165,42,.13),transparent 74%)}
+.axis.active .tick{background:#fff;border-color:#fff}
+.axis.crit .tick{background:var(--signal);border-color:var(--signal)}
+.axis.crit.read .tick{background:var(--signal);border-color:var(--signal)}
+.focus-track{height:3px;background:rgba(255,255,255,.06);position:relative;margin:0 40px}
+.focus-track i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,var(--brass),var(--amber));width:0;box-shadow:0 0 14px rgba(242,165,42,.7)}
+.tl-hint{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-family:var(--mono);font-size:10px;
+  letter-spacing:.12em;text-transform:uppercase;color:var(--dim);padding:10px 4px 0}
+.tl-hint kbd{border:1px solid var(--rule);padding:1px 6px;color:var(--text);background:rgba(255,255,255,.04)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:22px}
+.chip{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;border:1px solid var(--rule);
+  padding:5px 10px;color:var(--muted);transition:.2s}
+.chip:hover{color:#fff;border-color:var(--brass)}
+.chip[aria-pressed="true"]{background:rgba(201,160,88,.16);color:var(--brass-hi);border-color:var(--brass)}
+
+/* ---------- modal ---------- */
+.pop{position:fixed;inset:0;z-index:120;display:grid;place-items:center;padding:20px;
+  background:rgba(2,9,13,.76);opacity:0;pointer-events:none;transition:opacity .3s}
+.pop.on{opacity:1;pointer-events:auto}
+.card{width:min(760px,100%);max-height:86vh;overflow:auto;background:linear-gradient(170deg,#0e3342,#081f29 62%);
+  border:1px solid var(--rule);box-shadow:var(--sh-2);transform:translateY(22px) scale(.98);transition:transform .4s cubic-bezier(.2,.85,.2,1)}
+.pop.on .card{transform:none}
+.card-hd{display:flex;gap:16px;align-items:flex-start;padding:20px 22px 16px;border-bottom:1px solid var(--rule-soft);
+  background:
+    repeating-linear-gradient(45deg,rgba(201,160,88,.06) 0 8px,transparent 8px 16px),
+    linear-gradient(180deg,rgba(201,160,88,.08),transparent);position:relative;position:sticky;top:0;z-index:2;backdrop-filter:blur(6px)}
+.card-hd .big{font-family:var(--display);font-size:clamp(34px,6vw,54px);font-weight:600;line-height:.9;color:#fff}
+.card-hd .when{font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--brass);margin-bottom:6px}
+.card-hd .cat{margin-left:auto;font-family:var(--mono);font-size:9px;letter-spacing:.18em;text-transform:uppercase;
+  border:1px solid var(--rule);padding:4px 9px;color:var(--muted);white-space:nowrap}
+.close{position:absolute;right:12px;bottom:12px;width:30px;height:30px;border:1px solid var(--rule);color:var(--muted);
+  display:grid;place-items:center;transition:.2s;font-family:var(--mono)}
+.close:hover{color:#fff;border-color:var(--signal);background:rgba(209,69,47,.18);transform:rotate(90deg)}
+.card-bd{padding:20px 22px 8px}
+.card-bd .lead{font-family:var(--display);font-size:20px;font-weight:400;line-height:1.3;color:#fff;letter-spacing:.005em}
+.card-bd p.txt{margin-top:12px;color:#b6d1d9;font-size:15px}
+.tape{margin:18px 0 0;border:1px solid var(--rule-soft);background:rgba(2,12,16,.66)}
+.tape .cap{font-family:var(--mono);font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);
+  padding:7px 12px;border-bottom:1px solid var(--rule-soft)}
+.tape .q{padding:12px 14px;font-family:var(--mono);font-size:13px;line-height:1.66}
+.tape .q+.q{border-top:1px dashed rgba(105,150,164,.24)}
+.tape .q b{color:var(--amber);font-weight:500;letter-spacing:.1em;display:block;font-size:10.5px;text-transform:uppercase;margin-bottom:3px}
+.tape .q em{display:block;color:var(--dim);font-style:italic;margin-top:5px;font-size:11.5px}
+.meta{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:1px;background:var(--rule-soft);border:1px solid var(--rule-soft)}
+@media(min-width:620px){.meta{grid-template-columns:1fr 1fr}}
+.meta li{background:rgba(7,26,34,.8);padding:10px 12px}
+.meta span{display:block;font-family:var(--mono);font-size:8.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim)}
+.meta b{font-family:var(--display);font-size:16.5px;font-weight:400;color:var(--text);letter-spacing:.01em}
+.split{display:grid;gap:14px;margin:18px 0 0;padding:14px 0 4px;border-top:1px solid var(--rule-soft)}
+@media(min-width:640px){.split{grid-template-columns:1fr 1fr}}
+.split h4{font-family:var(--mono);font-size:9px;letter-spacing:.2em;text-transform:uppercase;font-weight:400;margin-bottom:9px}
+.split .ok h4{color:var(--green)}.split .no h4{color:#e88a76}
+.split ul{margin:0;padding-left:16px;font-size:13.6px;color:#a8c5ce}
+.split li+li{margin-top:6px}
+.card-ft{display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:16px 22px 20px;margin-top:14px;border-top:1px solid var(--rule-soft);
+  background:rgba(3,14,19,.5)}
+.card-ft .src{font-family:var(--mono);font-size:10px;color:var(--dim);letter-spacing:.06em;margin-right:auto;max-width:44ch}
+
+/* ---------- MAP ---------- */
+.map-grid{display:grid;gap:22px;grid-template-columns:1fr}
+@media(min-width:1060px){.map-grid{grid-template-columns:1fr 320px;align-items:start}}
+.chart-box{border:1px solid var(--rule);background:linear-gradient(180deg,rgba(9,38,49,.75),rgba(4,17,23,.9));position:relative;overflow:hidden}
+.chart-box svg{display:block;width:100%;height:auto}
+.map-tools{display:grid;gap:16px;align-content:start}
+.toolset{border:1px solid var(--rule-soft);background:rgba(8,30,39,.7);padding:14px}
+.toolset h4{font-family:var(--mono);font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--brass);font-weight:400;margin-bottom:11px}
+.layers{display:grid;gap:8px}
+.layers label{display:flex;gap:10px;align-items:center;font-family:var(--mono);font-size:11.5px;color:var(--muted);cursor:pointer;transition:.2s}
+.layers label:hover{color:#fff}
+.layers input{appearance:none;width:14px;height:14px;border:1px solid var(--rule);background:rgba(0,0,0,.3);display:grid;place-items:center;cursor:pointer;transition:.2s}
+.layers input:checked{border-color:var(--brass);background:rgba(201,160,88,.2)}
+.layers input:checked::after{content:"";width:6px;height:6px;background:var(--amber)}
+.route-btns{display:flex;gap:6px;flex-wrap:wrap}
+#tip{position:absolute;z-index:8;pointer-events:none;opacity:0;transition:opacity .2s;
+  background:rgba(3,14,19,.96);border:1px solid var(--brass);padding:8px 11px;max-width:270px;
+  font-family:var(--mono);font-size:11px;line-height:1.5;color:#d8eaef;box-shadow:var(--sh-2)}
+#tip b{color:var(--brass-hi);display:block;letter-spacing:.1em;font-size:10px;text-transform:uppercase;margin-bottom:3px}
+.leg{cursor:pointer}
+.leg path,.leg circle{transition:.3s}
+.leg:hover circle.rn{fill:var(--amber);r:7}
+.plot{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.plot.plan{stroke:var(--green);stroke-width:2;stroke-dasharray:7 6}
+.plot.fact{stroke:var(--amber);stroke-width:2.4}
+.draw{stroke-dasharray:2400;stroke-dashoffset:2400;animation:draw 3.6s cubic-bezier(.3,.7,.2,1) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.grat{stroke:rgba(105,175,196,.14);stroke-width:.6}
+.land{fill:#0f322c;stroke:rgba(103,201,163,.34);stroke-width:1}
+.shal{fill:none;stroke:rgba(103,201,163,.16);stroke-width:6}
+.hf{stroke:var(--signal);stroke-width:1;stroke-dasharray:4 4;opacity:.85}
+.srch{fill:rgba(209,69,47,.07);stroke:rgba(209,69,47,.4);stroke-width:1;stroke-dasharray:5 4}
+.wx{fill:rgba(90,150,180,.13);stroke:rgba(150,205,225,.28);stroke-width:.8}
+.lbl{font-family:var(--mono);font-size:9px;fill:var(--muted);letter-spacing:.14em;text-transform:uppercase}
+.lbl.big{font-family:var(--display);font-size:14px;fill:#8fb2bd;letter-spacing:.22em}
+.node-t{font-family:var(--mono);font-size:8.5px;fill:#0a2028;font-weight:600}
+.pulse{animation:pulse 2.2s ease-out infinite}
+@keyframes pulse{0%{r:5;opacity:.9}70%{r:26;opacity:0}100%{r:26;opacity:0}}
+.layer-off{opacity:0;pointer-events:none}
+.fade-l{transition:opacity .45s}
+
+/* ---------- CREW ---------- */
+.crew-grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(272px,1fr))}
+.ac{border:1px solid var(--rule-soft);background:linear-gradient(165deg,rgba(16,52,65,.62),rgba(6,24,32,.86));
+  padding:16px 17px 15px;position:relative;overflow:hidden;transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .35s,box-shadow .35s}
+.ac::after{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--brass);transform:scaleY(0);transform-origin:top;transition:transform .4s}
+.ac:hover{transform:translateY(-5px);border-color:rgba(201,160,88,.6);box-shadow:0 24px 46px -30px #000}
+.ac:hover::after,.ac.open::after{transform:scaleY(1)}
+.ac.open{border-color:var(--brass)}
+.ac .num{font-family:var(--display);font-size:40px;font-weight:700;color:rgba(255,255,255,.09);position:absolute;right:14px;top:8px;letter-spacing:-.02em}
+.ac h3{font-size:27px;letter-spacing:.06em;color:#fff;text-transform:uppercase}
+.ac .sub{font-family:var(--mono);font-size:10px;letter-spacing:.13em;color:var(--dim);margin-top:5px}
+.ac .pl{margin-top:12px;font-size:14.5px}
+.ac .pl b{font-family:var(--display);font-size:16px;font-weight:500;color:var(--brass-hi);letter-spacing:.02em;display:block}
+.ac .pl span{font-family:var(--mono);font-size:10.5px;color:var(--muted)}
+.ac .roster{max-height:0;overflow:hidden;transition:max-height .5s cubic-bezier(.2,.8,.2,1)}
+.ac.open .roster{max-height:420px}
+.ac .roster ul{list-style:none;margin:14px 0 0;padding:0;border-top:1px solid var(--rule-soft)}
+.ac .roster li{display:flex;gap:10px;padding:9px 0;border-bottom:1px dashed rgba(105,150,164,.18);align-items:baseline}
+.ac .roster li:hover{background:rgba(201,160,88,.05)}
+.mono-badge{flex:0 0 auto;width:26px;height:26px;display:grid;place-items:center;border:1px solid var(--rule);
+  font-family:var(--mono);font-size:9.5px;color:var(--brass-hi);background:rgba(201,160,88,.08)}
+.ac .roster .nm{font-size:13.8px;color:#d7e8ed}
+.ac .roster .rk{font-family:var(--mono);font-size:9.5px;color:var(--dim);display:block;letter-spacing:.1em}
+.ac .note{margin-top:12px;font-size:12.6px;color:var(--muted);border-left:1px solid var(--rule-soft);padding-left:10px}
+.ac .toggle{margin-top:13px;font-family:var(--mono);font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--brass)}
+.ac .toggle i{display:inline-block;transition:transform .35s;font-style:normal}
+.ac.open .toggle i{transform:rotate(180deg)}
+
+/* ---------- SEARCH ---------- */
+.finding{display:grid;gap:1px;background:var(--rule-soft);border:1px solid var(--rule-soft);margin-top:8px}
+.frow{display:grid;gap:10px;padding:14px 16px;background:rgba(8,30,39,.72);align-items:center;
+  grid-template-columns:96px 1fr;transition:background .25s}
+@media(min-width:820px){.frow{grid-template-columns:112px 1.1fr 1.6fr auto;gap:18px}}
+.frow:hover{background:rgba(17,60,75,.9)}
+.frow .yr{font-family:var(--display);font-size:22px;font-weight:500;color:var(--brass-hi);letter-spacing:.04em}
+.frow .ttl{font-family:var(--display);font-size:17px;color:#fff;letter-spacing:.01em}
+.frow .ttl small{display:block;font-family:var(--body);font-size:12.6px;color:var(--muted);font-weight:400;letter-spacing:0;margin-top:3px;line-height:1.5}
+.tag{font-family:var(--mono);font-size:9px;letter-spacing:.16em;text-transform:uppercase;padding:4px 8px;border:1px solid;white-space:nowrap;justify-self:start}
+.tag.none{color:#e88a76;border-color:rgba(209,69,47,.5);background:rgba(209,69,47,.1)}
+.tag.no{color:var(--muted);border-color:var(--rule);background:rgba(255,255,255,.03)}
+.tag.pmc{color:#8fd0ff;border-color:rgba(120,190,255,.4);background:rgba(120,190,255,.08)}
+.big-nums{display:grid;gap:1px;background:var(--rule-soft);border:1px solid var(--rule-soft);margin:0 0 34px}
+@media(min-width:700px){.big-nums{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:1080px){.big-nums{grid-template-columns:repeat(6,1fr)}}
+.big-nums div{background:rgba(8,30,39,.8);padding:18px 16px;text-align:left}
+.big-nums b{display:block;font-family:var(--display);font-size:clamp(34px,4.4vw,50px);font-weight:600;line-height:1;color:#fff}
+.big-nums b.z{color:var(--signal)}
+.big-nums b.g{color:var(--brass-hi)}
+.big-nums span{font-family:var(--mono);font-size:9.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--dim);display:block;margin-top:9px;line-height:1.5}
+.two{display:grid;gap:26px}
+@media(min-width:980px){.two{grid-template-columns:1.35fr .65fr;align-items:start}}
+.paper{background:var(--paper);color:var(--paper-ink);padding:22px 24px;box-shadow:var(--sh-2);position:relative;
+  font-family:var(--mono);font-size:12.5px;line-height:1.75;border-radius:1px}
+.paper::before{content:"";position:absolute;inset:6px;border:1px solid rgba(29,42,45,.18);pointer-events:none}
+.paper h3{font-family:var(--display);font-size:23px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:4px}
+.paper .stampd{position:absolute;right:20px;top:18px;transform:rotate(-9deg);border:2px solid rgba(196,60,40,.7);
+  color:rgba(196,60,40,.8);padding:5px 9px;font-size:10px;letter-spacing:.2em;text-transform:uppercase}
+.paper ul{padding-left:18px;margin:10px 0}
+.paper li+li{margin-top:5px}
+.paper .fgt{margin-top:14px;padding-top:11px;border-top:1px dashed rgba(29,42,45,.35);color:#4a5b5f;font-size:11px}
+
+/* ---------- THEORIES ---------- */
+.th{border:1px solid var(--rule-soft);background:rgba(8,30,39,.62);margin-bottom:1px;transition:background .3s,border-color .3s}
+.th:hover{background:rgba(16,52,65,.72)}
+.th.open{border-color:var(--brass);background:rgba(16,55,68,.8)}
+.th-hd{display:grid;grid-template-columns:1fr 128px;gap:16px;align-items:center;padding:16px 18px;cursor:pointer;width:100%;text-align:left}
+@media(min-width:760px){.th-hd{grid-template-columns:1.5fr 1fr 130px 26px}
+  .th-hd .wbar{grid-column:3}.th-hd .arw{grid-column:4}}
+.th-hd .n{font-family:var(--mono);font-size:10px;color:var(--dim);letter-spacing:.16em;display:block;margin-bottom:5px}
+.th-hd h3{font-size:20px;color:#f2fafc;font-weight:500;letter-spacing:.01em}
+.th-hd .oneline{font-size:13px;color:var(--muted);margin-top:5px;line-height:1.5}
+.wbar{display:grid;gap:5px}
+.wbar .track{height:6px;background:rgba(255,255,255,.07);position:relative;overflow:hidden}
+.wbar .track i{position:absolute;inset:0 auto 0 0;width:0;background:linear-gradient(90deg,var(--brass),var(--amber));transition:width 1.1s cubic-bezier(.2,.8,.2,1)}
+.wbar .track.weak i{background:linear-gradient(90deg,#6b3c33,var(--signal))}
+.wbar small{font-family:var(--mono);font-size:9px;letter-spacing:.14em;color:var(--dim);text-transform:uppercase}
+.arw{text-align:right;color:var(--brass);font-family:var(--mono);transition:transform .35s}
+.th.open .arw{transform:rotate(90deg)}
+.th-bd{max-height:0;overflow:hidden;transition:max-height .55s cubic-bezier(.2,.8,.2,1)}
+.th.open .th-bd{max-height:640px}
+.th-bd-in{padding:0 18px 20px;border-top:1px solid var(--rule-soft);margin-top:0;padding-top:16px}
+.th-bd-in .split{margin-top:0;border-top:0;padding-top:0}
+.side{border:1px solid var(--rule-soft);background:rgba(8,30,39,.72);padding:18px 19px;position:relative}
+.side+.side{margin-top:16px}
+.side h4{font-family:var(--display);font-size:16px;letter-spacing:.16em;text-transform:uppercase;color:var(--brass-hi);margin-bottom:12px}
+.side ul{margin:0;padding-left:17px;font-size:13.5px;color:#a8c5ce}
+.side li+li{margin-top:9px}
+.side .quote{font-family:var(--display);font-size:22px;line-height:1.24;color:#fff;font-weight:300;letter-spacing:.01em}
+.side .who{font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--dim);margin-top:10px;text-transform:uppercase}
+
+/* ---------- FOOTER ---------- */
+footer{border-top:1px solid var(--rule-soft);background:linear-gradient(180deg,rgba(4,16,22,.4),rgba(4,16,22,.95));margin-top:20px}
+.foot{max-width:1360px;margin:0 auto;padding:34px 20px 40px;display:grid;gap:26px}
+@media(min-width:900px){.foot{grid-template-columns:1.1fr 1.4fr;align-items:start}}
+.srcs{list-style:none;margin:0;padding:0;columns:1}
+.srcs li{padding:9px 0;border-bottom:1px dashed rgba(105,150,164,.18);font-size:13px;break-inside:avoid}
+.srcs .who2{font-family:var(--mono);font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--brass);display:block;margin-bottom:2px}
+.memorial{border:1px solid var(--rule);padding:18px 20px;background:rgba(201,160,88,.06)}
+.memorial p{font-size:13.8px;color:#b9d3db}
+.memorial .names{font-family:var(--mono);font-size:11px;color:var(--muted);line-height:1.9;letter-spacing:.04em}
+.foot .sig{font-family:var(--mono);font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim)}
+
+/* ---------- utility ---------- */
+kbd{font-family:var(--mono);font-size:.86em;border:1px solid var(--rule);padding:1px 6px;color:var(--text);background:rgba(255,255,255,.04);border-radius:2px}
+select{-webkit-appearance:none;appearance:none;background-image:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.mt{margin-top:26px}
+.hidden{display:none!important}
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.001s!important;transition-duration:.001s!important;scroll-behavior:auto!important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<div id="bg" aria-hidden="true">
+  <div class="sea"></div>
+  <div class="chart"></div>
+  <div class="rhumb"></div>
+  <canvas id="weather"></canvas>
+  <div class="noise"></div>
+  <div class="vig"></div>
+</div>
+
+<div class="shell">
+<header class="hdr">
+  <div class="hdr-in">
+    <div class="brand">
+      <svg width="34" height="26" viewBox="0 0 34 26" fill="none" stroke="#c9a058" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 14 L31 14"/><path d="M13 8 L17 14 L21 8"/><path d="M13 20 L17 14 L21 20"/><path d="M28 10 L31 14 L28 18"/><path d="M16 3 L16 8"/>
+      </svg>
+      <div>
+        <b>VOL 19</b>
+        <span>VT-23 · NAS Fort Lauderdale</span>
+      </div>
+    </div>
+    <nav class="tabs" id="tabs" role="tablist" aria-label="Sections du dossier">
+      <button role="tab" data-page="deck" aria-selected="true"><span class="idx">01</span>Tableau de bord</button>
+      <button role="tab" data-page="timeline"><span class="idx">02</span>Chronologie</button>
+      <button role="tab" data-page="map"><span class="idx">03</span>Trajet</button>
+      <button role="tab" data-page="crew"><span class="idx">04</span>Équipages</button>
+      <button role="tab" data-page="search"><span class="idx">05</span>Recherches</button>
+      <button role="tab" data-page="theories"><span class="idx">06</span>Hypothèses</button>
+    </nav>
+    <div class="hdr-clock">DERNIER CONTACT <i>19:04</i> · 05.12.1945</div>
+  </div>
+  <div id="progress"></div>
+</header>
+
+<main>
+
+  <!-- ============ 01 · TABLEAU DE BORD ============ -->
+  <section class="page on" id="p-deck" role="tabpanel" aria-label="Tableau de bord">
+    <div class="deck">
+      <div>
+        <div class="kicker reveal">Dossier · 5 décembre 1945 · Atlantique, au large de la Floride</div>
+        <h1 class="title reveal" style="--d:60ms">Vol<br>19<small>Cinq « Avengers »<br>et pas un seul débris</small></h1>
+        <div class="row reveal" style="--d:120ms;margin-top:22px">
+          <span class="stamp"><i></i>27 hommes portés disparus</span>
+          <span class="chip" style="cursor:default">sans mystique : uniquement des documents</span>
+        </div>
+        <p class="lede reveal" style="--d:180ms">Un vol d’entraînement, <b>« Problème de navigation n° 1 »</b> : vers l’est — bombardement — vers le nord — retour à la base. Trois heures plus tard, le leader en transmission dit que <b>ses deux compas sont hors service</b> et qu’il ne sait plus où est la terre. Au soir, cinq appareils se sont tus — puis l’avion envoyé à leur recherche.</p>
+        <div class="stats reveal" style="--d:240ms">
+          <div class="stat"><b data-count="5">0</b><span>appareils TBM Avenger</span></div>
+          <div class="stat"><b data-count="14">0</b><span>hommes à bord</span></div>
+          <div class="stat"><b class="warn" data-count="13">0</b><span>équipage du PBM-5</span></div>
+          <div class="stat"><b class="warn" data-count="27">0</b><span>portés disparus</span></div>
+          <div class="stat"><b class="gold" data-count="300" data-suffix=" 000">0</b><span>milles² de recherches</span></div>
+          <div class="stat"><b class="gold" data-count="0">0</b><span>débris identifiés</span></div>
+        </div>
+        <div class="disc reveal" style="--d:300ms">
+          <b>Mode d’emploi.</b> Faites glisser le curseur temporel sous le panneau radio — les instruments et le radar se recalculent selon l’heure réelle du vol. Le fil complet des événements, avec fiches détaillées, se trouve dans l’onglet « Chronologie » ; on y trouve aussi l’histoire du dossier après-guerre.
+        </div>
+      </div>
+
+      <div class="instrument reveal" style="--d:150ms">
+        <div class="inst-top">
+          <span>Poste de contrôle du vol · 4805 kHz</span>
+          <span class="leds"><i class="on"></i><i class="grn"></i><i></i><i class="on"></i></span>
+        </div>
+        <div class="scope-wrap">
+          <canvas id="scope" width="620" height="460" aria-label="Schéma-radar : position de la section heure par heure du vol"></canvas>
+          <div class="gauge-col">
+            <div class="gauge">
+              <h4>Cap magnétique</h4>
+              <div class="val" id="g-hdg">091°</div>
+              <svg class="dial" viewBox="0 0 120 80" aria-hidden="true">
+                <g id="compass" style="transform-origin:60px 44px;transition:transform .7s cubic-bezier(.2,.8,.2,1)">
+                  <circle cx="60" cy="44" r="33" fill="none" stroke="#1b4c5e"/>
+                  <path d="M60 11 L64.5 24 L55.5 24 Z" fill="#d1452f"/>
+                  <g stroke="#2f6a80" stroke-width="1">
+                    <path d="M27 44 H35"/><path d="M85 44 H93"/><path d="M60 66 V74"/>
+                  </g>
+                </g>
+                <path d="M60 6 L57 12 L63 12 Z" fill="#c9a058"/>
+              </svg>
+            </div>
+            <div class="gauge">
+              <h4>Carburant des réservoirs (estimation)</h4>
+              <div class="val" id="g-fuel">100%</div>
+              <div class="bar"><i id="g-fuelbar"></i></div>
+              <div class="sub" id="g-fuel-sub">≈5 h 00 min au calcul</div>
+            </div>
+            <div class="gauge">
+              <h4>Altitude</h4>
+              <div class="val" id="g-alt">1 000 ft</div>
+              <div class="sub" id="g-alt-sub">altitude d’entraînement · mer force 5</div>
+            </div>
+            <div class="gauge">
+              <h4>Appareils en liaison</h4>
+              <div class="val" id="g-alive">5 / 5</div>
+              <div class="sub" id="g-alive-sub">FT-28 · 3 · 36 · 81 · 117</div>
+            </div>
+          </div>
+        </div>
+        <div class="radio">
+          <div class="line" id="tx-line"></div>
+        </div>
+        <div class="scrub">
+          <button class="btn solid" id="hero-play" aria-label="Lire la chronologie du vol">▶ Heure du vol</button>
+          <input type="range" id="scrub" min="0" max="17" value="0" step="1" aria-label="Heures du vol de 1945">
+          <div class="tclock" id="hero-clock">14:10</div>
+          <button class="btn ghost" id="hero-open">Voir la chronologie →</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="head-row mt" style="margin-top:56px">
+      <div>
+        <div class="kicker">Les trois phrases qui ont créé la légende</div>
+        <h2 class="sec">Ce qu’<em>a entendu</em> la terre</h2>
+      </div>
+      <p class="sec-note">Ni « anomalies », ni « trous de temps » dans les transcriptions. Il y a deux compas en panne, une dispute avec un élève-pilote en plein direct, un soleil qu’on conseille de garder sur l’aile gauche, et cinq avions qui n’obéissent qu’à un seul homme.</p>
+    </div>
+    <div class="two">
+      <div class="paper reveal">
+        <div class="stampd">Secret · 1945</div>
+        <h3>Transcription · extraits clés</h3>
+        <ul>
+          <li><b>≈16:00</b> — « Mes deux compas sont hors service. J’essaie de trouver Fort Lauderdale. Je suis au-dessus de la terre, mais elle est morcelée. Je suis sûr d’être sur les Keys, mais je ne sais pas comment y parvenir. »</li>
+          <li><b>16:45</b> — « Cap 030° pendant quarante-cinq minutes, puis vers le nord, pour nous assurer que nous ne sommes pas au-dessus du golfe du Mexique. »</li>
+          <li><b>≈17:00</b> — une voix de la section : « Bon sang, si on volait simplement vers l’ouest, on serait chez nous. Vers l’ouest, bon sang ! »</li>
+          <li><b>18:04</b> — « Je tiens le 270°. Nous n’avons pas assez volé vers l’est ; faisons demi-tour et repartons vers l’est. »</li>
+          <li><b>18:20 / 19:04</b> — « Resserrez la formation… Il faudra amerrir si nous ne trouvons pas la terre. Dès que le premier tombe sous dix gallons — nous coulons tous ensemble. »</li>
+        </ul>
+        <div class="fgt">Phrases reconstituées d’après le procès-verbal du Board of Investigation (NAS Jacksonville, 7 décembre 1945) et les publications ultérieures ; selon les sources, les horaires divergent jusqu’à 40 minutes.</div>
+      </div>
+      <div>
+        <div class="side reveal" style="--d:80ms">
+          <h4>Météo à 18 h</h4>
+          <ul>
+            <li>Plafond 800–1 200 pieds, éclaircies ; un fort front d’averses a balayé la zone de recherche.</li>
+            <li>Vent de sud-ouest 30–40 nœuds, jusqu’à 45–50 nœuds en soirée ; mer « très grosse ».</li>
+            <li>Crépuscule à 17:44, heure locale. Un amerrissage de nuit dans une telle tempête est presque incompatible avec la survie.</li>
+            <li>Le pétrolier SS Empire Viscount signale une mer forte et un vent violent au nord-est des Bahamas — à peu près là où l’on relevait les gisements radio.</li>
+          </ul>
+        </div>
+        <div class="side reveal" style="--d:140ms">
+          <div class="quote">« Cause inconnue. »</div>
+          <div class="who">Formulation finale de l’US Navy après révision du dossier</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 02 · CHRONOLOGIE ============ -->
+  <section class="page" id="p-timeline" role="tabpanel" aria-label="Chronologie">
+    <div class="head-row">
+      <div>
+        <div class="kicker">02 · Fil des événements · un clic sur la date ouvre la fiche</div>
+        <h2 class="sec">Chronologie <em>de cinq heures et de quatre-vingts ans</em></h2>
+      </div>
+      <p class="sec-note">Faites défiler le fil à la molette, faites-le glisser à la souris, parcourez-le aux flèches <kbd>←</kbd> <kbd>→</kbd>. Chaque repère ouvre une fenêtre avec transcription, données et rubrique « ce qui est établi / ce qui manque ».</p>
+    </div>
+
+    <div class="tl-bar">
+      <div class="seg" role="group" aria-label="Mode du fil">
+        <button id="mode-flight" aria-pressed="true">Heures du vol · 05.12.1945</button>
+        <button id="mode-after" aria-pressed="false">Chronique du dossier · 1945—2026</button>
+      </div>
+      <button class="btn ghost" id="tl-play">▶ Lecture auto</button>
+      <button class="btn ghost" id="tl-prev" aria-label="Événement précédent">◀</button>
+      <button class="btn ghost" id="tl-next" aria-label="Événement suivant">▶</button>
+      <select id="tl-jump" class="btn ghost" style="border-radius:1px" aria-label="Aller à l’événement"></select>
+      <div class="spacer"></div>
+      <div class="counter">ÉVÉNEMENT <b id="tl-idx">01</b> / <b id="tl-total">18</b></div>
+      <button class="btn ghost" id="tl-reset">Réinitialiser les marques</button>
+    </div>
+
+    <div class="rail-wrap">
+      <div id="rail" tabindex="0" role="listbox" aria-label="Chronologie défilante du vol 19"></div>
+      <div class="focus-track"><i id="tl-fill"></i></div>
+      <div class="tl-hint">
+        <span id="tl-status">Fiches consultées : <b>0</b> sur <b>18</b></span>
+        <span>glisser · molette · <kbd>←</kbd><kbd>→</kbd> · <kbd>Entrée</kbd> ouvrir · <kbd>Échap</kbd> fermer</span>
+      </div>
+      <div class="chips" id="tl-chips" role="group" aria-label="Filtre par type d’événement"></div>
+    </div>
+
+    <div class="two" style="margin-top:44px">
+      <div class="paper reveal">
+        <h3>Méthode du fil</h3>
+        <ul>
+          <li>Les heures du vol sont données en heure locale (EST, UTC−5) et vérifiées d’après le procès-verbal de l’enquête, les publications du Naval History and Heritage Command et de l’USNI Naval History.</li>
+          <li>Les divergences entre sources ne sont pas « lissées » : là où la dernière transmission est datée tantôt de 18:20, tantôt de 19:04, la fiche le dit tel quel.</li>
+          <li>Catégories des repères : <b>décollage</b>, <b>navigation</b>, <b>radio</b>, <b>météo</b>, <b>recherche</b>, <b>document</b>. Le losange rouge marque le point de non-retour, le vert signale un événement déjà consulté.</li>
+        </ul>
+        <div class="fgt">L’état des fiches consultées est enregistré dans ce navigateur — le fil se souvient de ce que vous avez déjà ouvert.</div>
+      </div>
+      <div class="side reveal" style="--d:80ms">
+        <h4>Cinq dates sans lesquelles on ne comprend rien</h4>
+        <ul>
+          <li><b>5 décembre 1945, 14:10</b> — le décollage a lieu au lieu de 13:45.</li>
+          <li><b>5 décembre 1945, 19:50</b> — perte du PBM-59225 : 13 hommes.</li>
+          <li><b>7 décembre 1945</b> — ouverture du dossier à la NAS Jacksonville.</li>
+          <li><b>1947</b> — la conclusion devient « cause inconnue ».</li>
+          <li><b>février 1964</b> — le magazine Fate forge le terme « Triangle des Bermudes » ; le vol 19 en devient l’affaire majeure.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 03 · TRAJET ============ -->
+  <section class="page" id="p-map" role="tabpanel" aria-label="Trajet">
+    <div class="head-row">
+      <div>
+        <div class="kicker">03 · Schéma du vol · schématique, ce n’est pas une carte de navigation</div>
+        <h2 class="sec">Le losange <em>qui s’est refermé ailleurs</em></h2>
+      </div>
+      <p class="sec-note">Le plan — « Problème de navigation n° 1 » : 091° → 346° → 241°, 249 milles, environ trois heures. Le réel — la façon dont la section s’est portée vers le nord-est en croyant mettre cap à l’ouest, vers la maison.</p>
+    </div>
+    <div class="map-grid">
+      <div class="chart-box reveal">
+        <div class="inst-top" style="border-bottom:1px solid var(--rule-soft)">
+          <span id="map-mode-label">Mode : RÉEL · reconstitution d’après les pièces de l’enquête</span>
+          <span class="leds"><i class="on"></i><i></i><i class="grn"></i><i></i></span>
+        </div>
+        <svg id="navchart" viewBox="0 0 1000 800" role="img" aria-label="Schéma de la route du vol 19 au large de la Floride et des îles Bahamas">
+          <defs>
+            <marker id="arw" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+              <path d="M0 0 L8 4.5 L0 9 Z" fill="#f2a52a"/>
+            </marker>
+            <marker id="arwG" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+              <path d="M0 0 L8 4.5 L0 9 Z" fill="#67c9a3"/>
+            </marker>
+            <pattern id="hatch" width="8" height="8" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+              <line x1="0" y1="0" x2="0" y2="8" stroke="rgba(209,69,47,.45)" stroke-width="1.4"/>
+            </pattern>
+          </defs>
+
+          <g class="grat">
+            <path d="M40 130 H960"/><path d="M40 260 H960"/><path d="M40 390 H960"/><path d="M40 520 H960"/><path d="M40 650 H960"/>
+            <path d="M175 60 V770"/><path d="M310 60 V770"/><path d="M445 60 V770"/><path d="M580 60 V770"/><path d="M715 60 V770"/><path d="M850 60 V770"/>
+          </g>
+          <g class="lbl" opacity=".75">
+            <text x="46" y="126">30°00′ N</text><text x="46" y="256">29°00′ N</text><text x="46" y="386">28°00′ N</text>
+            <text x="46" y="516">27°00′ N</text><text x="46" y="646">26°00′ N</text>
+            <text x="182" y="782">82° W</text><text x="452" y="782">80° W</text><text x="722" y="782">78° W</text>
+          </g>
+
+          <!-- Florida -->
+          <path class="land" d="M-30 96 L120 118 Q176 142 208 172 Q240 208 252 244 Q286 292 306 322 L300 352 Q330 400 348 418 L378 478 Q372 528 358 582 Q340 618 300 640 L304 664 Q250 662 236 646 L150 700 Q60 706 -30 690 Z"/>
+          <path class="land" d="M300 640 L330 662 L388 676 L440 690 L470 706" fill="none" stroke="rgba(103,201,163,.34)" stroke-width="4" stroke-dasharray="14 10"/>
+          <text class="lbl big" x="80" y="300" transform="rotate(-90 80 300)">FLORIDE</text>
+          <text class="lbl" x="120" y="300" transform="rotate(-90 120 300)" opacity=".55">golfe du Mexique →</text>
+
+          <!-- Bahamas -->
+          <g class="land">
+            <ellipse cx="560" cy="486" rx="52" ry="13" transform="rotate(-16 560 486)"/>
+            <ellipse cx="648" cy="470" rx="24" ry="9" transform="rotate(-24 648 470)"/>
+            <ellipse cx="486" cy="586" rx="16" ry="7" transform="rotate(-70 486 586)"/>
+            <path d="M666 600 q22 -14 32 12 q12 40 -6 66 q-22 14 -30 -14 q-8 -40 4 -64 Z"/>
+            <ellipse cx="774" cy="500" rx="26" ry="12" transform="rotate(-58 774 500)"/>
+            <ellipse cx="812" cy="566" rx="18" ry="8" transform="rotate(-20 812 566)"/>
+            <ellipse cx="760" cy="720" rx="24" ry="10" transform="rotate(-30 760 720)"/>
+          </g>
+          <path class="shal" d="M520 520 Q600 540 660 560 Q720 580 760 620"/>
+          <text class="lbl big" x="700" y="440">ÎLES BAHAMAS</text>
+          <text class="lbl" x="470" y="700">DÉTROIT DE FLORIDE</text>
+          <text class="lbl" x="820" y="300" opacity=".6">ATLANTIQUE</text>
+
+          <!-- weather layer -->
+          <g id="lyr-wx" class="fade-l">
+            <path class="wx" d="M300 560 Q520 470 720 430 Q860 405 980 360 L980 200 Q760 280 560 330 Q380 380 260 440 Z"/>
+            <g stroke="rgba(150,205,225,.5)" stroke-width="1.1" marker-end="url(#arw)">
+              <path d="M330 620 L400 596"/><path d="M300 520 L372 496"/><path d="M360 420 L432 396"/><path d="M420 320 L492 296"/>
+            </g>
+            <text class="lbl" x="404" y="646" fill="#9fc9da">VENT SO 30→50 NŒUDS · FRONT D’AVERSSES · COUCHER 17:44</text>
+          </g>
+
+          <!-- search area layer -->
+          <g id="lyr-search" class="fade-l">
+            <rect x="330" y="180" width="470" height="330" fill="url(#hatch)" class="srch"/>
+            <text class="lbl" x="340" y="172" fill="#e88a76">ZONE DE RECHERCHE · ≈300 000 MILLES² · 5 JOURS</text>
+          </g>
+
+          <!-- HFDF layer -->
+          <g id="lyr-hfdf" class="fade-l">
+            <circle cx="525" cy="260" r="86" fill="none" class="hf"/>
+            <path class="hf" d="M303 350 L525 260"/><path class="hf" d="M365 553 L525 260"/><path class="hf" d="M880 640 L525 260"/>
+            <path d="M525 260 m-9 0 h18 m-9 -9 v18" stroke="#d1452f" stroke-width="3"/>
+            <text class="lbl" x="540" y="248" fill="#e88a76">29° N 79° W · GISEMENT 6 STATIONS · RAYON ~100 MILLES · 17:50</text>
+          </g>
+
+          <!-- planned route -->
+          <g id="lyr-plan" class="fade-l">
+            <path class="plot plan" d="M365 553 L635 500 L594 390 L356 476 L365 553"/>
+            <path class="plot plan" d="M365 553 L635 500" stroke-width="0"/>
+            <g stroke="#67c9a3" stroke-width="1.2" marker-end="url(#arwG)" fill="none">
+              <path d="M420 536 L470 526"/><path d="M624 460 L612 420"/><path d="M560 400 L450 448"/>
+            </g>
+            <text class="lbl" x="646" y="524" fill="#67c9a3">091° · 56+73 nm</text>
+            <text class="lbl" x="600" y="378" fill="#67c9a3">346° · 73 nm</text>
+            <text class="lbl" x="380" y="466" fill="#67c9a3">241° · 120 nm → RETOUR</text>
+          </g>
+
+          <!-- actual route -->
+          <g id="lyr-fact" class="fade-l">
+            <path class="plot fact draw" id="fact-path" d="M365 553 L635 500 L600 430 L655 405 L700 360 L760 368 L690 330 L700 300 L748 312 L772 330"/>
+          </g>
+          <g id="nodes" style="pointer-events:all"></g>
+
+          <!-- PBM -->
+          <g id="lyr-pbm" class="fade-l">
+            <path d="M303 350 L328 262" stroke="#8fd0ff" stroke-width="1.6" fill="none" stroke-dasharray="6 5"/>
+            <circle cx="303" cy="350" r="5" fill="#8fd0ff"/>
+            <circle cx="328" cy="262" r="6" fill="none" stroke="#ff8a72" stroke-width="2"/>
+            <circle class="pulse" cx="328" cy="262" r="5" fill="none" stroke="#ff8a72" stroke-width="1.4"/>
+            <text class="lbl" x="238" y="368" fill="#8fd0ff">BANANA RIVER 19:27</text>
+            <text class="lbl" x="344" y="256" fill="#ff8a72">19:50 GERBE DE 100 PIEDS · PÉTROLIER SS GAINES MILLS</text>
+          </g>
+
+          <text class="lbl" x="336" y="574" fill="#fff">NAS FORT LAUDERDALE · DÉCOLLAGE 14:10</text>
+          <g transform="translate(896 706)" opacity=".8">
+            <path d="M0 -34 L7 -6 L0 0 L-7 -6 Z" fill="#c9a058"/>
+            <text class="lbl" x="-6" y="16" fill="#c9a058">N</text>
+          </g>
+        </svg>
+        <div id="tip"></div>
+      </div>
+
+      <div class="map-tools">
+        <div class="toolset reveal">
+          <h4>Couches de la carte</h4>
+          <div class="layers">
+            <label><input type="checkbox" data-layer="lyr-fact" checked> Trajectoire réelle de la section</label>
+            <label><input type="checkbox" data-layer="lyr-plan"> Losange prévu du problème n° 1</label>
+            <label><input type="checkbox" data-layer="lyr-hfdf" checked> Gisements radio (HFDF)</label>
+            <label><input type="checkbox" data-layer="lyr-search" checked> Zone de recherche 6–10 déc.</label>
+            <label><input type="checkbox" data-layer="lyr-wx"> Météo et front</label>
+            <label><input type="checkbox" data-layer="lyr-pbm" checked> Décollage et perte du PBM-59225</label>
+          </div>
+        </div>
+        <div class="toolset reveal" style="--d:60ms">
+          <h4>Repères du fil sur la carte</h4>
+          <div class="route-btns" id="node-jump"></div>
+        </div>
+        <div class="toolset reveal" style="--d:120ms">
+          <h4>La contradiction clé</h4>
+          <p style="font-size:13.4px;color:#a8c5ce;margin:0">Taylor était certain de voir sous lui Key West — donc, selon lui, il survolait le golfe du Mexique et la maison se trouvait au cap <b style="color:#fff">nord</b>. En réalité, les îles étaient les Bahamas : le cap « au nord » entraînait la section en plein océan, et le cap « vers l’ouest » que réclamaient les élèves-pilotes les aurait ramenés en Floride en 20 minutes.</p>
+          <p style="font-size:12.4px;color:var(--dim);margin:12px 0 0">L’ordre permanent de la NAS Fort Lauderdale pour les pilotes perdus de vue était simple : mettre le cap au 270° et le tenir jusqu’à la terre.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 04 · ÉQUIPAGES ============ -->
+  <section class="page" id="p-crew" role="tabpanel" aria-label="Équipages">
+    <div class="head-row">
+      <div>
+        <div class="kicker">04 · Composition · 5 appareils et un avion qui a disparu lui aussi</div>
+        <h2 class="sec">Qui <em>était à bord</em></h2>
+      </div>
+      <p class="sec-note">Le leader de la section — le lieutenant Charles Carroll Taylor, 2 509 heures de vol, l’expérience du Pacifique (USS <i>Hancock</i>). Les quatre autres pilotes totalisent environ 300 heures, dont ~60 sur « Avenger ». Ouvrez la fiche : composition et numéros s’y trouvent.</p>
+    </div>
+    <div class="crew-grid" id="crewGrid"></div>
+    <div class="two" style="margin-top:40px">
+      <div class="paper reveal">
+        <h3>Un détail que tout le monde rapporte</h3>
+        <ul>
+          <li>Le caporal Allan Cosnar (USMC) a demandé à être relevé de ce vol. Il est resté au sol — et c’est le seul homme de la section qui soit parvenu jusqu’à nos jours. On appellera plus tard ce détail « le premier pressentiment » ; dans les documents, ce n’est qu’une demande de dispense.</li>
+          <li>À cause de cela, le FT-81 n’embarque que deux hommes au lieu de trois.</li>
+          <li>Taylor arriva en retard sur l’horaire prévu de 13:45 — le décollage eut lieu à 14:10, et la journée de lumière de la section fut plus courte que le calcul.</li>
+        </ul>
+        <div class="fgt">Référence : Findings of the Board of Investigation Into Five Missing TBM Airplanes and One PBM Airplane, NAS Jacksonville, 7 December 1945.</div>
+      </div>
+      <div class="side reveal" style="--d:80ms">
+        <div class="quote">« Ni corps, ni avions. Rien du tout. »</div>
+        <div class="who">Du plaidoyer de la mère de Taylor, qui obtint la révision du dossier</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 05 · RECHERCHES ============ -->
+  <section class="page" id="p-search" role="tabpanel" aria-label="Recherches">
+    <div class="head-row">
+      <div>
+        <div class="kicker">05 · 6–10 décembre 1945 et toutes les expéditions suivantes</div>
+        <h2 class="sec">Une recherche <em>de cinq jours — et de quatre-vingts ans</em></h2>
+      </div>
+      <p class="sec-note">À l’aube du 6 décembre, plus de 200 avions par jour furent envoyés en l’air ; en mer allaient porte-avions d’escorte, destroyers, vedettes des garde-côtes et navires marchands. Trouvé : d’anciens appareils coulés, du gréement étranger, des barils, des nappes de pétrole — et rien qui appartînt au vol 19.</p>
+    </div>
+    <div class="big-nums reveal" id="searchNums">
+      <div><b data-count="6">0</b><span>appareils perdus<br>5 TBM + 1 PBM-5</span></div>
+      <div><b data-count="27">0</b><span>hommes ne sont pas rentrés</span></div>
+      <div><b class="g" data-count="200" data-prefix=">">0</b><span>avions par jour<br>les premiers jours de recherche</span></div>
+      <div><b class="g" data-count="300000">0</b><span>milles² passés au peigne<br>en 5 jours</span></div>
+      <div><b data-count="5">0</b><span>jours de recherche<br>active en mer</span></div>
+      <div><b class="z" data-count="0">0</b><span>débris identifiés<br>comme vol 19</span></div>
+    </div>
+
+    <div class="chips" id="findFilter" role="group" aria-label="Filtre des trouvailles" style="margin:0 0 18px">
+      <button class="chip" data-filter="all" aria-pressed="true">Toutes les trouvailles</button>
+      <button class="chip" data-filter="none" aria-pressed="false">Rien n’a été trouvé</button>
+      <button class="chip" data-filter="no" aria-pressed="false">Identifications erronées</button>
+      <button class="chip" data-filter="pmc" aria-pressed="false">Expéditions modernes</button>
+    </div>
+    <div class="finding reveal" id="findings"></div>
+
+    <div class="two" style="margin-top:40px">
+      <div class="paper reveal">
+        <h3>Ce qu’on vit cette nuit-là — et pourquoi cela ne donna rien</h3>
+        <ul>
+          <li><b>19:50</b> — le pétrolier SS <i>Gaines Mills</i> transmet : gerbe de flammes jusqu’à 100 pieds, mer en feu pendant une dizaine de minutes, plus tard — « une vaste nappe de pétrole ». Les navires parcoururent la zone au projecteur : aucun survivant trouvé. C’est la perte du PBM, pas celle des « Avengers ».</li>
+          <li>Le porte-avions d’escorte <b>USS Solomons</b> suivit les deux hydravions au radar : « Training 49 » se sépara du binôme et disparut de l’écran exactement au point indiqué par le pétrolier.</li>
+          <li>Les signalements de fusées, de radeaux et de gilets de sauvetage se comptèrent par dizaines les premiers jours — tous furent levés ou se révélèrent étrangers.</li>
+          <li>La mer forte empêcha autant de récupérer des débris que de baliser la zone de l’explosion du PBM.</li>
+        </ul>
+        <div class="fgt">Sources : H-Gram 057-4 (NHHC), transcription du Board of Inquiry, articles de l’USNI Naval History (2021).</div>
+      </div>
+      <div>
+        <div class="side reveal" style="--d:60ms">
+          <h4>Pourquoi rien n’a été trouvé — l’explication sérieuse</h4>
+          <ul>
+            <li>Profondeurs de 500 à 2 000 pieds dans le secteur : en 1945, c’était au-delà de ce qu’on pouvait remonter, pas au-delà de ce qu’on cherchait.</li>
+            <li>Un fuselage en aluminium se dégrade vite dans l’eau salée ; les numéros d’identification disparaissent les premiers.</li>
+            <li>Le Gulf Stream disperse les débris légers sur des centaines de milles en quelques jours.</li>
+            <li>Les recherches se concentrèrent autour de 29°N 79°W et le long de la côte de Floride — or, à en juger par le carburant restant, l’amerrissage put avoir lieu plus au nord et plus à l’est.</li>
+          </ul>
+        </div>
+        <div class="side reveal" style="--d:120ms">
+          <h4>Conclusion</h4>
+          <p style="font-size:13.6px;color:#a8c5ce;margin:0">La position officielle de l’US Navy : panne des instruments de navigation, perte des repères par le leader, détérioration de la météo, carburant restant et amerrissage en mer de tempête. Pas un seul fait du dossier n’exige « le triangle ».</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 06 · HYPOTHÈSES ============ -->
+  <section class="page" id="p-theories" role="tabpanel" aria-label="Hypothèses">
+    <div class="head-row">
+      <div>
+        <div class="kicker">06 · Explications · classées selon la densité des indices, non selon leur popularité</div>
+        <h2 class="sec">Hypothèses <em>et ce qu’on en sait</em></h2>
+      </div>
+      <p class="sec-note">La barre à droite n’est pas un « pourcentage de vérité », mais une mesure grossière : combien de documents indépendants soutiennent l’explication. Dépliez la ligne — vous trouverez dedans « ce qu’on raconte » et « ce que contient le dossier ».</p>
+    </div>
+    <div class="two">
+      <div id="theoryList"></div>
+      <div>
+        <div class="side reveal">
+          <h4>Comment le mythe est né</h4>
+          <ul>
+            <li><b>1945</b> — les dépêches des agences : « cinq avions disparus, le sauveteur aussi ». Clôture du dossier : « cause inconnue ».</li>
+            <li><b>années 1950</b> — la presse connaît déjà les « cimetières atlantiques » et la « mer-tombeau », mais le terme lui-même n’existe pas encore.</li>
+            <li><b>Février 1964</b> — Vincent Gaddis publie dans le magazine Fate « The Deadly Bermuda Triangle » : le vol 19 en devient l’épisode central.</li>
+            <li><b>1974</b> — le livre de Charles Berlitz « The Bermuda Triangle », des millions d’exemplaires, « 25 000 disparus » et autres.</li>
+            <li><b>1975</b> — Larry Kusche passe les sources au crible : une partie des détails est inventée ; la météo et le carburant, non.</li>
+          </ul>
+        </div>
+        <div class="side reveal" style="--d:70ms">
+          <h4>Ce que le dossier ne contient pas</h4>
+          <ul>
+            <li>Pas un seul témoignage sur une « lueur étrange », une « anomalie magnétique » ou une « eau blanche » — ces formules apparaissent dans les récits des années 1960, pas dans les transcriptions.</li>
+            <li>Le célèbre « we are entering white water » ne figure pas non plus au procès-verbal — il n’y a que des plaintes sur l’étrange apparence de la mer et la méfiance envers les instruments.</li>
+            <li>Il n’y eut pas de « silence complet » : les transmissions furent captées par au moins six stations à terre, et c’est d’elles qu’on tira le gisement.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="head-row mt" style="margin-top:56px">
+      <div>
+        <div class="kicker">Bilan du dossier</div>
+        <h2 class="sec">Étrange — <em>mais pas inexplicable</em></h2>
+      </div>
+      <p class="sec-note">Le vol 19 demeure l’une des disparitions aériennes les mieux documentées : conversations, gisements, météo, composition des équipages, cinq jours de recherche. Il ne manque qu’une seule chose — les débris. C’est précisément ce vide que la légende est venue remplir.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="foot">
+    <div class="memorial">
+      <div class="kicker" style="margin-bottom:10px">Mémoire</div>
+      <p>Près du terminal de l’ancienne NAS Fort Lauderdale (aujourd’hui l’aéroport FLL) se dresse un mémorial avec une hélice d’« Avenger » ; chaque 5 décembre, le musée de la base lit à voix haute les noms des 27 disparus.</p>
+      <div class="names">
+        C. C. TAYLOR · G. DEVLIN · W. R. PARPART · E. J. POWERS · H. O. THOMPSON · G. R. PAONESSA · J. T. BOSSI · H. A. THELANDER · B. E. BALUK JR. · G. W. STIVERS · R. P. GRUEBEL · R. F. GALLIVAN · F. J. GERBER · W. E. LIGHTFOOT<br>
+        PBM-59225: W. G. JEFFERY · H. G. CONE · R. M. ALLEN · L. A. ELIASON · C. D. ARCENEAUX · R. C. CAMERON · W. D. CARGILL SR. · J. F. JORDAN · J. T. MENENDEZ · P. B. NEEMAN · J. F. OSTERHELD · D. E. PETERSON · A. J. ZYWICKI
+      </div>
+    </div>
+    <div>
+      <div class="kicker" style="margin-bottom:10px">Sources de la page</div>
+      <ul class="srcs">
+        <li><span class="who2">Naval History and Heritage Command</span>H-Gram 057-4, « The Disappearance of Flight 19 » — <a href="https://www.history.navy.mil/content/history/nhhc/about-us/leadership/director/directors-corner/h-grams/h-gram-057/h-057-4.html" target="_blank" rel="noopener">history.navy.mil</a></li>
+        <li><span class="who2">Board of Investigation · 7 déc. 1945</span>Findings, NAS Jacksonville — <a href="https://www.ibiblio.org/hyperwar/USN/rep/Flight19/index.html" target="_blank" rel="noopener">.ibiblio.org/hyperwar</a></li>
+        <li><span class="who2">USNI Naval History, octobre 2021</span>« The Mysterious Disappearance of Flight 19 » — <a href="https://www.usni.org/magazines/naval-history-magazine/2021/october/mysterious-disappearance-flight-19" target="_blank" rel="noopener">usni.org</a></li>
+        <li><span class="who2">Wikipedia</span>Flight 19 — horaires, appareils, BuNo, composition — <a href="https://en.wikipedia.org/wiki/Flight_19" target="_blank" rel="noopener">en.wikipedia.org</a></li>
+        <li><span class="who2">NAS Fort Lauderdale Museum</span>« The Mystery of Flight 19 » — <a href="https://www.nasflmuseum.com/flight-19.html" target="_blank" rel="noopener">nasflmuseum.com</a></li>
+        <li><span class="who2">Smithsonian Magazine, déc. 2025</span>Comment la disparition du vol 19 a alimenté la légende du Triangle des Bermudes — <a href="https://www.smithsonianmag.com/history/how-the-disappearance-of-flight-19-a-navy-squadron-lost-in-1945-fueled-the-legend-of-the-bermuda-triangle-180987759/" target="_blank" rel="noopener">smithsonianmag.com</a></li>
+      </ul>
+      <div class="sig" style="margin-top:16px">sans framework ni bibliothèque</div>
+    </div>
+  </div>
+</footer>
+</div>
+
+<div class="pop" id="pop" role="dialog" aria-modal="true" aria-labelledby="pop-title">
+  <div class="card" id="popCard"></div>
+</div>
+
+<script>
+"use strict";
+/* =========================================================
+   DONNÉES
+   ========================================================= */
+const FLIGHT = [
+{id:"f01",clock:"13:45",date:"5 décembre 1945",cat:"décollage",crit:false,title:"Le décollage est repoussé",
+ lead:"Selon le plan, les « Avengers » devaient décoller à 13:45. Le leader de la section a du retard.",
+ body:"Les cinq appareils étaient déjà ravitaillés (carburant pour environ cinq heures de vol) et armés de bombes d’exercice. En raison de l’arrivée tardive du lieutenant Taylor, le départ fut reculé à 14:10 — la journée de lumière de la section perdit presque une demi-heure sur le calcul.",
+ quotes:[],
+ meta:[["Heure prévue","13:45"],["Retard","25 minutes"],["Carburant","≈5 h de vol"],["Météo au sol","clair, vent SO 30–40 nœuds"]],
+ ok:["Route et composition de la section approuvées : « Problème de navigation n° 1 ».","Un homme — le caporal Cosnar — est relevé du vol à sa propre demande."],
+ no:["Aucune réclamation technique pour compas en panne avant le départ ne figure au dossier ; les mentions d’un « compas proposé en remplacement » remontent à des récits tardifs."],
+ src:"Wikipedia · NAS FL Museum",node:"dep"},
+
+{id:"f02",clock:"14:10",date:"5 décembre 1945",cat:"décollage",crit:true,title:"Cinq appareils mettent cap à l’est",
+ lead:"14:10 — décollage. La section met cap au 091° vers le banc Hen and Chickens, au sud de Grand Bahama.",
+ body:"Taylor sur le FT-28 est désigné leader, mais selon le récit le plus répandu, les premières minutes la section est menée par un élève-pilote, Taylor restant en retrait pour surveiller la formation. Premier tronçon : 56 milles nautiques jusqu’à l’objectif de bombardement, environ 20 minutes de vol.",
+ quotes:[{who:"Plan",text:"091° — 56 nm → bombardement → 091° encore 73 nm → 346° — 73 nm → 241° — 120 nm → base.",orig:"Navigation Problem No. 1, NAS Fort Lauderdale"}],
+ meta:[["Appareils","5 (4×TBM-1C, 1×TBM-3)"],["Hommes","14"],["Route","losange de 249 milles"],["Atterrissage prévu","≈17:10"]],
+ ok:["Premier tronçon parcouru normalement : les transmissions de la section s’entendent nettement et clairement."],
+ no:["Pourquoi l’élève-pilote volait devant un instructeur expérimenté — les documents ne l’expliquent pas."],
+ src:"Findings of the Board, Fact 1–2",node:"dep"},
+
+{id:"f03",clock:"15:00",date:"5 décembre 1945",cat:"navigation",crit:false,title:"Bombardement exécuté",
+ lead:"Les avions survolent le banc Hen and Chickens. L’un des pilotes demande l’autorisation de larguer sa dernière bombe — et l’obtient.",
+ body:"Ce sont les seules mentions prouvant qu’à 15:00 la section était exactement là où elle devait être : à l’objectif désigné, au sud de Grand Bahama. L’eau sous l’objectif est claire, récifs et hauts-fonds visibles. C’est cette eau « étrange » aux yeux de Taylor qui nourrira plus tard son erreur.",
+ quotes:[],
+ meta:[["Position","≈26.6 N 78.2 W"],["Écart au plan","0 min"],["Visibilité","bonne, cumulus"]],
+ ok:["Bombardement d’exercice et passes d’attaque exécutés — consignés par les autorisations venues du sol."],
+ no:["Aucun journal de navigation des appareils n’a survécu : ils ont coulé avec les avions."],
+ src:"NHHC H-Gram 057-4",node:"bomb"},
+
+{id:"f04",clock:"15:45",date:"5 décembre 1945",cat:"navigation",crit:true,title:"Le virage après lequel tout a dérapé",
+ lead:"La section doit mettre cap au 346° et remonter de 73 milles vers le nord. Quarante minutes après le bombardement, Taylor prend la parole à la radio sur un autre ton.",
+ body:"Le lieutenant Robert Cox — instructeur senior d’une autre section (FT-74), à peine décollée sur le même parcours — entend un fragment de transmission sans indicatif et demande de répéter. Taylor répond : la section n’est pas sûre de sa position. Cox signale à la base « avions perdus » et commence lui-même à travailler avec le leader.",
+ quotes:[{who:"FT-28 · Taylor",text:"Mes deux compas sont hors service. J’essaie de trouver Fort Lauderdale. Je suis au-dessus de la terre, mais elle est morcelée. Je suis sûr d’être sur les Keys, mais je ne sais pas comment y parvenir.",
+ orig:"“Both my compasses are out, and I am trying to find Fort Lauderdale. I am over land but it's broken. I am sure I'm in the Keys but I don't know how far down.”"}],
+ meta:[["Ce qui est tombé en panne","2 compas à la fois"],["Position réelle","au-dessus du banc des Bahamas"],["Qui écoute","FT-74, NASFL, Bimini, Port Everglades"]],
+ ok:["La déclaration de panne des deux compas est consignée par les stations côtières et entre au procès-verbal.",
+     "La réaction de Cox fut instantanée : il appela la base et resta en liaison avec la section."],
+ no:["Pourquoi les compas pouvaient tomber en panne simultanément — non établi. La vérification de la déclinaison magnétique du secteur (~5–6° W) n’explique pas une erreur de plus de 90°.","Aucune confirmation d’instruments « étranges » n’a été trouvée ensuite, à l’analyse."],
+ src:"Board of Investigation · transcription",node:"n346"},
+
+{id:"f05",clock:"≈16:00",date:"5 décembre 1945",cat:"navigation",crit:true,title:"« Nous sommes au-dessus de Key West »",
+ lead:"L’erreur clé : Taylor prend les îles sous sa section pour Key West. Donc, selon sa logique, ils survolent le golfe du Mexique.",
+ body:"Si vous êtes au-dessus de Key West, la maison est au cap nord — et Taylor mène la section « vers le nord », c’est-à-dire en fait vers le nord-ouest, le long de la côte de Floride, en s’enfonçant dans l’Atlantique. Une reconstitution tardive a montré : à ce moment précis, la section était presque exactement là où le plan l’exigeait.",
+ quotes:[{who:"FT-74 · Cox",text:"Le soleil sur l’aile gauche ; tenez le cap nord le long de la côte jusqu’à Fort Lauderdale.",orig:"Cox advised Taylor to put the sun on his port wing and fly north up the coast."}],
+ meta:[["À quoi croit le leader","le golfe, à 300 milles à l’ouest"],["Où est la section en réalité","au nord des Bahamas, à l’est de la Floride"],["Le soleil","ouest-nord-ouest, se couche à 17:44"]],
+ ok:["Concordance avec le plan : on établira plus tard que la section a bien survolé les Bahamas dans le secteur indiqué."],
+ no:["Pourquoi la « terre morcelée » ne ressemblait pas à la chaîne des Keys — le dossier n’offre aucune explication.","L’ordre de la base pour les pilotes perdus de vue (mettre cap au 270°) n’a, pour une raison inexplicable, pas été appliqué."],
+ src:"Findings of the Board · conclusion 1",node:"keys"},
+
+{id:"f06",clock:"16:45",date:"5 décembre 1945",cat:"radio",crit:true,title:"Cap 030° pendant quarante-cinq minutes",
+ lead:"Le FT-28 transmet : cap 030° pendant quarante-cinq minutes, puis vers le nord — « pour nous assurer que nous ne sommes pas au-dessus du golfe du Mexique ».",
+ body:"Cela n’a aucun sens pour quelqu’un qui survole réellement le golfe, mais tout son sens pour quelqu’un qui est au-dessus de l’Atlantique et cherche la côte. Pendant ce temps, la base demande d’allumer l’interrogateur YG (IFF) pour relever un gisement. La demande reste sans réponse — Taylor dira plus tard avoir allumé l’émetteur, mais qu’on ne l’avait pas reçu.",
+ quotes:[{who:"FT-28",text:"Nous mettons cap au 030 pendant quarante-cinq minutes, puis nous prendrons le nord — nous saurons si nous sommes au-dessus du golfe du Mexique.",orig:"“We are heading 030 degrees for 45 minutes, then we will fly north to make sure we are not over the Gulf of Mexico.”"}],
+ meta:[["Gisement YG","non obtenu"],["Fréquence d’entraînement","4805 kHz"],["Fréquence de recherche","3000 kHz"],["Brouillage","stations de Cuba + porteuse"]],
+ ok:["Pas un seul gisement sur la section n’a pu être obtenu à ce moment — l’IFF ne répondait pas.",
+     "Cinq stations côtières continuaient à capter les conversations : l’émetteur fonctionnait."],
+ no:["Pourquoi la demande de passage sur la fréquence de détresse est restée sans réaction — inconnu.","La réponse de la base avec la position calculée ne fut jamais retransmise aux pilotes, ni sur la fréquence commune."],
+ src:"Board of Investigation",node:"gulf"},
+
+{id:"f07",clock:"16:56",date:"5 décembre 1945",cat:"radio",crit:true,title:"« Je ne peux pas changer de fréquence »",
+ lead:"La base demande de passer sur 3000 kHz — la fréquence de détresse. La réponse de Taylor est entrée au procès-verbal : impossible de changer, je dois garder mes appareils groupés.",
+ body:"Quelques minutes plus tard, il met la section au cap 090° pendant dix minutes — vers l’est, en pleine mer. On entend dans les ondes une voix de la formation : « Bon sang, si on volait vers l’ouest, on serait chez nous. Vers l’ouest, bon sang ! » Ce ne sont plus des parasites, mais une contestation ouverte des ordres du leader.",
+ quotes:[{who:"FT-28",text:"Je ne peux pas changer de fréquence. Je dois garder mes avions groupés.",orig:"“I cannot switch frequencies. I must keep my planes intact.”"},
+        {who:"une voix de la section",text:"Bon sang, si on volait simplement vers l’ouest — on serait chez nous. Vers l’ouest, bon sang !",orig:"“Dammit, if we could just fly west we would get home; head west, dammit.”"}],
+ meta:[["Cap","090°, 10 min"],["Discipline dans la formation","fissurée"],["Équipiers qui voient la vérité","au moins deux"]],
+ ok:["La phrase « vers l’ouest, bon sang » est consignée par plusieurs stations — elle pose la question de la désorientation collective.",
+     "Taylor sacrifie délibérément la radio pour garder la section intacte — décision d’instructeur, pas de panique."],
+ no:["Qui exactement prononça la phrase sur l’ouest — non établi officiellement.","Pourquoi Cox et la base n’ont pas imposé le passage sur 3000 kHz — les pièces ne le détaillent pas."],
+ src:"Board of Investigation · transcription",node:"east10"},
+
+{id:"f08",clock:"17:24",date:"5 décembre 1945",cat:"navigation",crit:true,title:"« Cap 270° vers l’ouest jusqu’à voir la terre »",
+ lead:"Enfin — la seule phrase qui aurait pu tout sauver. Et aussitôt, une demande de bulletin météo.",
+ body:"Si la section avait tenu le 270° depuis sa position réelle, la côte de Floride serait apparue dans la demi-heure. Mais quarante minutes plus tard, Taylor jugera qu’« on n’a pas assez volé vers l’est » et ramènera la formation vers l’océan.",
+ quotes:[{who:"FT-28",text:"Nous volons au 270 vers l’ouest jusqu’à atteindre la terre ou jusqu’à manquer d’essence. Demande la météo du secteur.",orig:"“We'll fly 270 degrees west until landfall or running out of gas.”"}],
+ meta:[["Cap","270° T"],["Carburant (estimation)","≈1 h 15 min"],["Mer","houle croissante"],["Jour","encore ~20 min"]],
+ ok:["Le cap choisi est le bon — à ce moment, il menait vraiment vers la terre.","La demande météo montre que Taylor considère la météo comme un obstacle, non comme un détail secondaire."],
+ no:["Pourquoi le cap 270° n’a pas été tenu — le grand mystère irrésolu du vol.","Aucune donnée sur les quatre autres appareils : tenaient-ils leur propre calcul ?"],
+ src:"Board of Investigation",node:"west270"},
+
+{id:"f09",clock:"17:50",date:"5 décembre 1945",cat:"recherche",crit:true,title:"La terre sait où ils sont. Les pilotes — non",
+ lead:"Six stations côtières de goniométrie haute fréquence donnent des relèvements : la section se trouve dans un rayon de ~100 milles autour de 29° N 79° W.",
+ body:"C’est-à-dire au nord-est des Bahamas et nettement à l’est de la côte de Floride — certainement pas au-dessus du golfe du Mexique. Le calcul existe, mais il n’est jamais transmis aux pilotes ouvertement et de façon répétée, sur la fréquence commune : la réception était instable et les stations cubaines brouillaient les ondes. Ce fossé entre ce que savait la terre et ce qu’entendaient les pilotes est le point le plus amer du rapport.",
+ quotes:[],
+ meta:[["Estimation de position","29° N 79° W, ±100 milles"],["Stations de goniométrie","6"],["Ce qui fut transmis à la section","pratiquement rien"],["Cap réel de la section","270° → est"]],
+ ok:["Le réseau HFDF a réellement fonctionné : six gisements indépendants ont donné une coordonnée.","Il en découlait directement : Taylor se trompe, il faut le faire virer vers l’ouest."],
+ no:["Pourquoi ces données n’ont pas été retransmises ouvertement et à plusieurs reprises — le dossier ne l’explique pas ; on l’a critiqué dès 1945.","La précision du gisement (±100 milles) ne permettait pas de diriger la recherche vers le point d’amerrissage."],
+ src:"NHHC · USNI Naval History (2021)",node:"fix"},
+
+{id:"f10",clock:"18:04",date:"5 décembre 1945",cat:"navigation",crit:true,title:"« Nous virons vers l’est »",
+ lead:"Il fait nuit. La mer, en dessous, est illisible. Taylor annonce à la formation qu’on n’a pas assez volé vers l’est — et remet la section dans l’océan.",
+ body:"La transmission ne contient plus d’ordre — c’est une opinion adressée aux subordonnés : « nous pouvons faire demi-tour et repartir vers l’est ». La formation de cinq avions suit le leader. Désormais, on compte en minutes de carburant, plus en milles jusqu’à la côte.",
+ quotes:[{who:"FT-28",text:"Je tiens le 270. Nous n’avons pas volé assez loin vers l’est — autant faire demi-tour et repartir vers l’est.",orig:"“Holding 270, we didn't fly far enough east, we may as well just turn around and fly east again.”"}],
+ meta:[["Lumière","nuit depuis 17:44"],["Météo","front d’averses, plafond 800–1 200 pieds"],["Mer","très grosse, creux jusqu’à 10 pieds"],["Carburant","≈45 min, en baisse"]],
+ ok:["La formule « opinion, pas ordre » est relevée par l’enquête elle-même comme un signe de perte de contrôle.","Les cinq appareils restent en formation — aucune dispersion en recherche individuelle."],
+ no:["Pas une seule transmission proposant de se séparer et de se poser sur le banc ou l’île la plus proche.","Aucune donnée sur un éventuel usage des balises radio de la côte par les équipiers pour se guider."],
+ src:"Board of Investigation",node:"last"},
+
+{id:"f11",clock:"18:20",date:"5 décembre 1945",cat:"radio",crit:true,title:"La dernière phrase intelligible",
+ lead:"« Resserrez la formation… amerrissage… dès que le premier tombe sous dix gallons — nous coulons tous ensemble. »",
+ body:"Ce n’est plus de la navigation, mais la conduite de la section vers un amerrissage groupé. Ensuite — seulement des signaux faibles. Selon les sources, la dernière transmission est datée tantôt de 18:20, tantôt de 19:04 ; l’écart de 44 minutes est en soi un fait qui n’a jamais disparu.",
+ quotes:[{who:"FT-28",text:"À tous les avions : resserrez la formation… il faudra amerrir si nous n’atteignons pas la terre… dès que le premier avion tombe sous 10 gallons — nous descendons tous ensemble.",
+ orig:"“All planes close up tight … we'll have to ditch unless landfall … when the first plane drops below 10 gallons, we all go down together.”"}],
+ meta:[["10 gallons","≈38 l, trois minutes de vol"],["Formation","tenue groupée"],["Moyens de sauvetage","radeaux gonflables, sans balise radio"]],
+ ok:["Le ton est calme, l’ordre est clair : la section ira sur l’eau ensemble.","Plusieurs stations l’ont entendu en même temps — l’horaire est fixé de façon fiable."],
+ no:["Aucun enregistrement ne confirme l’amerrissage lui-même : ni clapotis, ni débris, ni nappe.","On ignore si les cinq appareils ont répété la manœuvre ou si une partie a tenté de rallier la côte."],
+ src:"Board of Investigation · NHHC",node:"last"},
+
+{id:"f12",clock:"19:04",date:"5 décembre 1945",cat:"radio",crit:true,title:"« FT… FT… » — puis le silence",
+ lead:"À Miami, on capte une transmission à peine discernable : seulement les indicatifs, sans texte. Plus rien ne viendra de la section.",
+ body:"Selon les relevés, le signal s’affaiblit puis disparaît pendant environ une heure. Vers 20:00, au calcul, le carburant est épuisé. À cet instant, le vol 19 cesse d’exister, sur les ondes comme au radar — bien qu’officiellement personne ne l’ait encore rayé.",
+ quotes:[{who:"Réception · Miami / NASFL",text:"« FT… FT… » — le reste est indiscernable.",orig:"Only the call letters were distinguishable."}],
+ meta:[["Qui entend","plusieurs stations de Floride"],["Intelligibilité","nulle"],["Fin officielle des communications","19:04"]],
+ ok:["Le fait d’une transmission tardive est confirmé — la section était donc en l’air nettement plus longtemps que jusqu’à 18:20.","La localisation de la réception ne contredit pas l’estimation 29 N 79 W."],
+ no:["On ignore s’il s’agissait d’un seul appareil ou du leader de toute la section.","Aucun enregistrement d’accident : bruit de chute, cris, signal de détresse — rien."],
+ src:"NAS FL Museum · Wikipedia",node:"fading"},
+
+{id:"f13",clock:"19:27",date:"5 décembre 1945",cat:"recherche",crit:true,title:"Décollage du PBM-5 Mariner « Training 49 »",
+ lead:"De la base de Banana River (aujourd’hui Patrick SFB), à 150 milles au nord, deux gros hydravions décollent. À bord du « Training 49 » : 13 hommes.",
+ body:"L’équipage effectuait un vol d’entraînement de nuit quand la mission fut redirigée vers la recherche. La vérification avant vol du BuNo 59225 — sans réserve, carburant pour 12 heures, pas de vapeur d’essence détectée dans le fuselage. Objectif : un secteur à 130 milles à l’est de New Smyrna.",
+ quotes:[],
+ meta:[["Appareil","Martin PBM-5, BuNo 59225"],["Équipage","13 hommes, pilote Lt(jg) W. G. Jeffrey"],["Carburant","12 heures"],["Surnom du type","« réservoir d’essence volant »"]],
+ ok:["La vérification avant vol est documentée : aucune raison formelle de ne pas partir."],
+ no:["Météo du secteur au départ : plafond 800–1 200 pieds, turbulence, mer très grosse — le rapport le liste, sans que cela influe sur la décision."],
+ src:"NHHC H-Gram 057-4",node:"pbm-up"},
+
+{id:"f14",clock:"19:30",date:"5 décembre 1945",cat:"recherche",crit:true,title:"Un « reçu » de routine — puis la fin",
+ lead:"« Training 49 » transmet un message ordinaire et quitte les ondes. Vingt minutes plus tard, l’hydravion a aussi disparu de l’écran.",
+ body:"Le porte-avions d’escorte USS Solomons suivait les deux hydravions au radar. À un moment, « Training 49 » se sépare du binôme et disparaît de l’écran — au point même que signalera plus tard le pétrolier.",
+ quotes:[],
+ meta:[["Dernier code radio","« out » de routine"],["Radar","Solomons : la cible disparaît"],["Point de disparition","28°59′ N 80°25′ W"]],
+ ok:["La marque radar a consigné la disparition — ce ne sont pas des « rumeurs », mais un enregistrement de bord.","Les coordonnées coïncident avec l’observation depuis le pétrolier."],
+ no:["Ni débris, ni corps, ni nappe exploitable pour identification n’ont pu être récupérés ce soir-là."],
+ src:"USS Solomons report · NHHC",node:"pbm-up"},
+
+{id:"f15",clock:"19:50",date:"5 décembre 1945",cat:"recherche",crit:true,title:"Une gerbe de flammes de 100 pieds",
+ lead:"Le pétrolier SS Gaines Mills : « à 19:50, nous avons observé une gerbe de flammes, apparemment une explosion ; flammes jusqu’à 100 pieds, brûlant sur l’eau 10 minutes ».",
+ body:"Le capitaine a signalé que le navire traversait une vaste nappe de pétrole, a contourné la zone au projecteur — aucun survivant. Il ajouta plus tard : avoir vu un avion s’embraser, tomber et exploser à l’impact avec l’eau. Aux cinq « Avengers » disparus s’ajoutait un sixième appareil.",
+ quotes:[{who:"SS Gaines Mills",text:"À 19:50, nous avons observé une gerbe de flammes, ressemblant à une explosion ; des flammes de près de 100 pieds ont brûlé sur la mer dix minutes.",orig:"“…burst of flames, apparently an explosion, leaping flames 100 feet high and burning for ten minutes.”"}],
+ meta:[["Cause selon le rapport","explosion de vapeurs d’essence en vol"],["Hypothèses","vapeurs dans les conduites ; robinet non fermé ; étincelle accidentelle"],["Morts","13"]],
+ ok:["Observation indépendante (navire marchand) et concordante avec le radar du porte-avions.","Le type PBM-5 était effectivement enclin à l’accumulation de vapeurs dans le fuselage — c’est connu par d’autres cas."],
+ no:["La cause exacte n’a pas été établie ; la commission n’est pas parvenue à une conclusion unanime.","La vérification avant vol n’avait détecté aucune vapeur — l’hypothèse d’une fuite propre à cet appareil n’est pas démontrée."],
+ src:"NHHC · Board of Inquiry transcript",node:"pbm-fire"},
+
+{id:"f16",clock:"20:00",date:"5 décembre 1945",cat:"recherche",crit:false,title:"Le carburant épuisé au calcul",
+ lead:"L’état-major du 5e Naval District décrète l’état d’urgence : six avions, 27 hommes, la nuit, la tempête.",
+ body:"À cette heure, tous les calculs concordent : le carburant de la section est épuisé. Jusqu’à l’aube, la recherche est en pratique aveugle : de nuit, par mer force 5, personne ne pose un hydravion avec une chance de trouver qui que ce soit.",
+ quotes:[],
+ meta:[["Appareils en recherche","des centaines, mais 0 trouvaille de nuit"],["Mer","très grosse"],["Attente","jusqu’à l’aube du 6 décembre"]],
+ ok:["L’ampleur de l’opération est déployée vite : porte-avions, destroyers, vedettes, navires marchands.","Le calcul de carburant des enquêteurs concordait avec les dernières transmissions."],
+ no:["Presque personne n’avait une chance de trouver cinq hommes sur un radeau, de nuit, dans l’océan en tempête, en décembre 1945."],
+ src:"NHHC · USNI",node:"fading"},
+
+{id:"f17",clock:"21:15",date:"5 décembre 1945",cat:"document",crit:false,title:"Le rapport du pétrolier parvient à l’état-major",
+ lead:"Le signalement du Gaines Mills entre au dossier — et enterre en même temps la thèse des « Avengers consumés en vol ».",
+ body:"La gerbe et l’horaire (19:50) concernent l’hydravion PBM, pas la section : chez les « Avengers », le carburant s’est épuisé plus tôt, et le secteur des observations se trouve à plus de 100 milles au nord de leur position calculée. Les enquêteurs devront mener deux enquêtes distinctes dans un même dossier.",
+ quotes:[],
+ meta:[["Rapport avec le vol 19","indirect"],["Rapport avec le PBM","direct, clé"],["Bilan","13 hommes portés disparus, 14 sans nouvelles"]],
+ ok:["Secteur et horaire documentés avec la précision des positions du navire."],
+ no:["Pas une seule observation analogue concernant précisément les cinq « Avengers »."],
+ src:"Board of Investigation",node:"pbm-fire"},
+
+{id:"f18",clock:"06:00",date:"6 décembre 1945",cat:"recherche",crit:false,title:"L’aube : la plus grande opération de l’année",
+ lead:"Plus de 200 avions par jour envoyés en l’air, cinq jours d’affilée, sur près de 300 000 milles carrés.",
+ body:"On chercha en mer comme au-dessus des terres de Floride. On remonta d’anciens appareils coulés, des barils, des débris d’autres catastrophes, des morceaux de gréement. Aucune trace confirmée du vol 19, pas un seul jour.",
+ quotes:[],
+ meta:[["Durée","≈5 jours"],["Superficie","≈300 000 milles carrés"],["Trouvé","0 appareil du vol"],["Statut officiel","disparus sans nouvelles"]],
+ ok:["L’ampleur et la durée excluent la thèse d’une « recherche bâclée » qui n’aurait rien trouvé.","La recherche couvrit aussi l’intérieur de la Floride et les Everglades — passés au peigne pendant encore des dizaines d’années ensuite."],
+ no:["La météo redevint mauvaise les premiers jours, ce qui réduisit le rendement.","Pas un seul débris identifié comme appartenant au vol 19 n’a été trouvé à ce jour."],
+ src:"USNI Naval History · NHHC",node:"fix"}
+];
+
+const AFTER = [
+{id:"a01",clock:"07.12.1945",date:"7 décembre 1945",cat:"document",crit:true,title:"Ouverture du dossier",
+ lead:"À la NAS Jacksonville (Floride), une commission d’enquête est réunie sur la perte de cinq TBM et d’un PBM.",
+ body:"La commission interrogea les opérateurs côtiers, les épouses et les camarades de service, passa au crible les archives météo et toutes les transcriptions. Résultat : environ 500 pages de pièces et une liste de « faits établis » (Facts 1–20) d’où commence toute l’histoire documentaire de l’affaire.",
+ quotes:[],
+ meta:[["Instance","Board of Investigation, NAS Jacksonville"],["Volume","≈500 pages"],["Conclusion des faits","hommes et machines « injoignables depuis ≈19:00 le 5 décembre »"]],
+ ok:["Tous les échanges radio clés y furent consignés — c’est la base de tous les récits ultérieurs."],
+ no:["La section elle-même et ses documents de bord étaient impossibles à interroger."],
+ src:"HyperWar · Findings of the Board",node:null},
+
+{id:"a02",clock:"10.12.1945",date:"10 décembre 1945",cat:"recherche",crit:false,title:"La recherche est arrêtée",
+ lead:"Après cinq jours de recherches actives, la Navy arrête officiellement l’opération.",
+ body:"La raison n’est pas « l’épuisement des pistes », mais la physique : au 10 décembre, quiconque aurait été sur un radeau gonflable en décembre, dans ce carré, n’aurait pas survécu. Le secteur est déclaré sans espoir, les navires rendus à leurs unités, le dossier part au greffe.",
+ quotes:[],
+ meta:[["Jours actifs de recherche","5"],["Navires","rendus à leur formation"],["Statut","disparus sans nouvelles"]],
+ ok:["La clôture formelle de la recherche était la pratique standard de l’époque.","Le secteur de recherche est documenté — on peut encore le vérifier aujourd’hui."],
+ no:["Personne n’a jamais établi le « où exactement » : les estimations vont de 100 milles de la côte aux Everglades."],
+ src:"USNI Naval History, 2021",node:null},
+
+{id:"a03",clock:"1946",date:"hiver 1945/46",cat:"document",crit:true,title:"Conclusion : « le leader est en cause »",
+ lead:"Première rédaction des conclusions : la cause — « erreur et/ou désorientation du leader » ; Taylor a pris les îles des Bahamas pour Key West.",
+ body:"Les pièces contiennent aussi une couche biographique : Taylor passait pour aimer « voler au feeling », et dans le Pacifique il avait déjà amerrî deux fois et avait été sauvé. La commission nota aussi son refus de changer pour la fréquence de détresse, et imputa la perte du PBM à une explosion en vol.",
+ quotes:[],
+ meta:[["Formulation","confusion / disorientation of the flight leader"],["Responsables","1 (à titre posthume)"],["PBM","explosion en vol"]],
+ ok:["La logique est inattaquable : le virage au nord-est depuis les Bahamas est bien ce qui mena au reste de carburant de 10 gallons.","Une partie des équipiers, d’après les enregistrements, s’orientait mieux que le leader."],
+ no:["« Compas défaillants » et « erreur du pilote » dans une même conclusion se contredisent — la commission n’a pas levé la contradiction.","Ni débris ni corps pour étayer la thèse."],
+ src:"Findings of the Board · NHHC",node:null},
+
+{id:"a04",clock:"1947",date:"1947 (selon d’autres sources 1946)",cat:"document",crit:true,title:"La mère de Taylor obtient la révision",
+ lead:"Catherine Taylor, avec son avocat, saisit le Board for Correction of Naval Records : il n’y a rien à punir à titre posthume.",
+ body:"L’argument est simple et fort : ni corps, ni machines, ni erreur démontrée — seulement une supposition. La Navy révise le dossier, la formule « désorientation du leader » disparaît, et l’histoire officielle du vol 19 se referme sur la ligne « cause inconnue ». L’année de la révision varie selon les sources — de 1946 à 1949 ; le plus souvent on cite 1947.",
+ quotes:[],
+ meta:[["Instance","Board for Correction of Naval Records"],["Nouvelle formule","cause unknown"],["Le nom de Taylor","retiré des conclusions"]],
+ ok:["C’est pourquoi il est correct de dire « une disparition très étrange », et non « un homme est coupable ».","La divergence documentée entre les deux rédactions du rapport fait partie de l’histoire du dossier."],
+ no:["La cause technique de la panne des compas ne fut jamais établie — on a simplement cessé de la chercher.","Les conditions météo du 5 décembre ne figurent pas dans la formulation finale."],
+ src:"Smithsonian Magazine · Wikipedia",node:null},
+
+{id:"a05",clock:"02.1964",date:"février 1964",cat:"mythe",crit:true,title:"Le terme apparaît",
+ lead:"Vincent Gaddis publie dans le magazine Fate l’article « The Deadly Bermuda Triangle » — et donne son nom au secteur.",
+ body:"C’est à partir de cette publication que le vol 19 cesse d’être un simple accident aérien et devient le premier épisode du « triangle ». Dans le même temps, les détails se retouchent déjà : les compas « tombent en panne mystérieusement », la mer « blanchit », la disparition est « sans la moindre trace ».",
+ quotes:[],
+ meta:[["Auteur","Vincent Gaddis, Fate #149"],["Ce qui s’ajoute","un nom, une géométrie, l’« anomalie »"],["Ce qui s’efface","la météo, le carburant, le facteur humain"]],
+ ok:["L’article est un point de repère commode : on y voit quels mots apparaissent et lesquels disparaissent du récit de 1945."],
+ no:["Gaddis ne cite pas les transcriptions ; impossible de trouver la « eau blanche » et les « lumières étranges » dans le procès-verbal."],
+ src:"Fate (1964) · Kusche (1975)",node:null},
+
+{id:"a06",clock:"1974",date:"1974",cat:"mythe",crit:false,title:"Berlitz : le livre devenu mème",
+ lead:"Charles Berlitz publie « The Bermuda Triangle » — des millions d’exemplaires, des dizaines de langues.",
+ body:"Le livre a fixé le canon : le triangle Miami — Bermudes — San Juan, des « disparus sans la moindre trace » et le soupçon de forces inconnues. Dans la culture populaire, le vol 19 existe désormais dans cette version, et non dans le procès-verbal de la NAS Jacksonville.",
+ quotes:[],
+ meta:[["Tirage","millions d’exemplaires"],["Épisode nº 1","le vol 19, 5 décembre 1945"],["Méthode","compilation de récits"]],
+ ok:["Le livre est la raison pour laquelle l’affaire est encore rappelée et cherchée.","Il a aussi donné aux opposants un texte précis à décortiquer."],
+ no:["Beaucoup de « faits » de Berlitz n’ont aucune source ou contredisent les documents de la Navy."],
+ src:"Berlitz (1974) · analyse de Kusche",node:null},
+
+{id:"a07",clock:"1975",date:"1975",cat:"document",crit:false,title:"Kusche décortique le mythe ligne à ligne",
+ lead:"Larry Kusche, chercheur en bibliothèque, publie « The Bermuda Triangle Mystery — Solved ».",
+ body:"Il est reparti des sources premières : la météo du 5 décembre, la durée réelle du jour, le carburant, les « scoops » posthumes absents des transcriptions. Pour le vol 19, sa conclusion rejoint celle de la Navy : perte des repères, tempête, amerrissage, recherche dans de mauvaises conditions.",
+ quotes:[],
+ meta:[["Méthode","confrontation aux archives et aux bulletins météo"],["Résultat","« le mythe ne résiste pas à l’épreuve des sources »"],["Effet secondaire","c’est la controverse avec Kusche qui remit l’affaire en lumière"]],
+ ok:["La météo du 5 décembre est confirmée : front, tempête, crépuscule précoce.","La critique du mythe n’ôte rien à l’essentiel — les débris n’existent toujours pas."],
+ no:["Certains épisodes du « triangle » furent traités par Kusche un peu superficiellement — on le lui reproche à juste titre."],
+ src:"Kusche (1975)",node:null},
+
+{id:"a08",clock:"1982",date:"1982",cat:"recherche",crit:false,title:"Project 19 : un chercheur privé pour 30 ans",
+ lead:"L’archéologue de l’aviation Jon F. Myhre fonde Project 19 — et consacre au vol des décennies.",
+ body:"Myhre ne croit ni aux anomalies ni au point de vue officiel « tout a coulé au large » : il estime qu’une partie de la section a atteint la côte et s’est posée en Floride, y compris dans les Everglades. Ses calculs s’appuient sur le carburant restant, le cap 170° dans les dernières minutes et le radar du porte-avions.",
+ quotes:[],
+ meta:[["Fondation","1982, fonds privés"],["Assise","vent 30→50 nœuds + carburant + échos radar"],["Livre","« Discovery of Flight 19 » (2012)"]],
+ ok:["Le rapport radar du porte-avions mentionnant « 4–6 cibles au-dessus de la terre » figure bien aux documents — et il fut presque ignoré.","Le vent de 45–50 nœuds à l’altitude de la section est un chiffre confirmé : il poussait réellement les avions vers l’ouest."],
+ no:["Aucune des trouvailles de Myhre ne s’est révélée être un appareil du vol 19.","Les échos radar de 1945 se révèlent facilement être des volées d’oiseaux ou des parasites."],
+ src:"AOPA (2014) · Sun-Sentinel",node:null},
+
+{id:"a09",clock:"1986—1992",date:"1986 / 1989 / 1991 / 1992",cat:"recherche",crit:false,title:"Des trouvailles qui étaient d’autres avions",
+ lead:"Un débris d’« Avenger » refait surface là où on ne l’attendait pas — et chaque fois, ce n’est pas le vol 19.",
+ body:"En 1986, un « Avenger » est trouvé par hasard au large de la Floride — pendant le relevage des débris de la navette « Challenger ». En 1989/90, Myhre remonte un TBM au large du cap Canaveral. Le 13 août 1991, on remonte du fond un TBM-1C — les numéros ne concordent pas. En 1992, une expédition trouve une dispersion de débris sans marque d’identification.",
+ quotes:[],
+ meta:[["1986","débris trouvé lors de la recherche de la navette « Challenger »"],["1989/90","TBM remonté par Myhre près de Cape Canaveral — pas le vol 19"],["13.08.1991","relevage d’un TBM-1C au large de la Floride — numéros étrangers"],["1992","dispersion de débris, rien pour identifier"]],
+ ok:["Le secteur « garde » réellement des avions d’entraînement étrangers : 95 hommes sont morts à la NAS Fort Lauderdale entre 1942 et 1945.","Chaque relevage affinait la méthode : il faut chercher par numéros de queue, pas par type."],
+ no:["Aucune trouvaille n’a été reliée documentairement au vol 19."],
+ src:"Wikipedia · Grokipedia (avec renvois aux rapports)",node:null},
+
+{id:"a10",clock:"2004",date:"2004",cat:"document",crit:false,title:"Le numéro qui a tout clos",
+ lead:"Graham Hawkes descend en bathyscaphe vers les débris remontés en 1991 et lit le numéro : 23990.",
+ body:"L’avion portant ce numéro a disparu le 9 octobre 1943 — deux ans avant le vol 19, et tout son équipage a survécu. Le documentaire de la BBC raconte le reste honnêtement : « malgré toutes les probabilités, ce n’est qu’une dispersion accidentelle d’accidents étrangers, posée à 12 milles de chez eux ».",
+ quotes:[{who:"Documentaire BBC (2004)",text:"C’est une collection aléatoire d’accidents étrangers qui ont fini au même endroit, à 12 milles de la maison.",orig:"“…a random collection of accidents that came to rest in the same place 12 miles from home.”"}],
+ meta:[["Numéro de l’appareil","BuNo 23990"],["Date de sa perte","9 octobre 1943"],["Équipage de cet appareil","a survécu"],["Vol 19","non retrouvé"]],
+ ok:["L’identification précise par le numéro — la seule méthode fiable dans cette affaire.","Après cela, aucune « trouvaille » n’a été confirmée."],
+ no:["Hawkes n’est pas parvenu à identifier les autres débris de la même dispersion.","En 2012, Hawkes le reconnaissait : pas de preuve directe, seulement une estimation statistique du mathématicien qu’il avait embauché."],
+ src:"BBC documentary (2004) · Wikipedia",node:null},
+
+{id:"a11",clock:"04.2014",date:"avril 2014",cat:"document",crit:false,title:"La plaque des Everglades",
+ lead:"Andy Marocco estime que l’« Avenger » écrasé, trouvé en 1989 dans les marais, est l’appareil de Taylor. Le détail qui sauve tout : une plaque d’identification a survécu.",
+ body:"La plaque a dormi des années dans les réserves du musée de la NAS Fort Lauderdale. Marocco a confronté le numéro : c’est un TBM-3E, écrasé en 1947, quand le lieutenant Ralph N. Wachob perdit ses repères dans les marais. « J’ai embauché mon propre tueur », commente-t-il. Mais il a clos une autre énigme qui courait depuis des années — à qui appartenait ce débris.",
+ quotes:[{who:"Andy Marocco",text:"J’ai, pour l’essentiel, embauché mon propre tueur. Mais au moins un mystère de la Floride est désormais éclairci.",orig:"AOPA, avril 2014"}],
+ meta:[["Débris trouvé","TBM-3E, 1947, pilote R. N. Wachob"],["Statut","pas le vol 19"],["En parallèle","Marocco estime qu’un des appareils s’est bien posé en Floride"]],
+ ok:["Leçon éloquente : dans ce secteur, un « Avenger » n’est pas une trouvaille, c’est le décor.","Le nom de Wachob n’a surgi que grâce à l’obstination d’un chercheur bénévole."],
+ no:["La question principale n’est pas réglée : où sont les cinq avions du 5 décembre 1945."],
+ src:"AOPA · 24.04.2014",node:null},
+
+{id:"a12",clock:"2021 →",date:"2021 — aujourd’hui",cat:"recherche",crit:false,title:"Le dossier reste ouvert, pas de débris",
+ lead:"Sonars multifaisceaux, engins sous-marins autonomes et sonars latéraux couvrent tous les carrés suspects. Le bilan ne change pas.",
+ body:"La NOAA et la Navy confirment dans leurs rapports des années 2020 : aucun débris attribuable au vol 19 n’a été identifié. Le musée de la NAS Fort Lauderdale et des groupes privés poursuivent des campagnes saisonnières, et chaque 5 décembre ils lisent les noms des 27 hommes devant le mémorial à l’hélice d’« Avenger ».",
+ quotes:[],
+ meta:[["Caractéristiques du secteur","500–2 000 pieds de profondeur, corrosion de l’aluminium"],["Facteur","le Gulf Stream disperse le léger à 100+ milles en quelques jours"],["Verdict de la Navy","panne d’instruments + désorientation + tempête ; rien de paranormal"]],
+ ok:["Les technologies des années 2020 permettent de chercher là où c’était impossible en 1945.","Chaque nouvelle « découverte » annoncée est désormais vérifiée par le numéro de l’appareil en quelques jours, et non des années."],
+ no:["Aucun site d’impact confirmé à ce jour — et c’est, honnêtement, l’essentiel de l’affaire.","« L’absence de débris » n’est pas une preuve de mystère : en 1945, dans cet océan, on ne trouvait déjà presque rien."],
+ src:"NOAA/USNI synthèses · NAS FL Museum",node:null}
+];
+
+/* --------- repères de la carte --------- */
+const MAPNODES = {
+  dep:{x:365,y:553,l:"14:10 · départ de la NAS Fort Lauderdale",d:"Décollage 25 minutes après le plan. Cap 091°."},
+  bomb:{x:635,y:500,l:"15:00 · Hen and Chickens",d:"Bombardement exécuté selon le plan. Eau claire, hauts-fonds visibles."},
+  n346:{x:600,y:430,l:"15:45 · virage au 346°",d:"Quarante minutes plus tard, Taylor déclare les deux compas hors service."},
+  keys:{x:655,y:405,l:"16:00 · « nous sommes sur Key West »",d:"Les îles prises pour les Florida Keys. En réalité — le banc des Bahamas."},
+  gulf:{x:700,y:360,l:"16:45 · cap 030°, 45 min",d:"« Puis vers le nord — pour être sûrs de ne pas être sur le golfe ». L’IFF ne répond pas."},
+  east10:{x:760,y:368,l:"16:56–17:00 · 090°, 10 min",d:"Refus de changer de fréquence. Dans les ondes — la dispute avec un élève-pilote à propos de l’ouest."},
+  west270:{x:690,y:330,l:"17:24 · 270° jusqu’à la terre",d:"Le bon cap. Quarante minutes plus tard, il sera annulé."},
+  last:{x:748,y:312,l:"18:04 · demi-tour vers l’est",d:"Nuit. « Pas assez volé vers l’est » — et la section repart vers l’océan."},
+  fading:{x:772,y:330,l:"18:20 / 19:04 · fin des communications",d:"« 10 gallons — et nous coulons tous ensemble ». Puis seulement « FT… FT… »."},
+  fix:{x:525,y:260,l:"17:50 · gisement radio",d:"29° N 79° W ± 100 milles. Cette information n’a pas été transmise aux pilotes."},
+  "pbm-up":{x:303,y:350,l:"19:27 · Banana River",d:"PBM-5 « Training 49 », 13 hommes, carburant pour 12 heures."},
+  "pbm-fire":{x:328,y:262,l:"19:50 · gerbe de flammes",d:"SS Gaines Mills : flammes jusqu’à 100 pieds, 10 minutes sur l’eau. Le radar du Solomons perd la cible."}
+};
+
+/* --------- équipages --------- */
+const PLANES = [
+ {ft:"FT-28",bu:"23307",type:"TBM-3D",eng:"124575",pilot:"Lieutenant Charles Carroll Taylor",pr:"USNR · 2 509 heures de vol · vétéran du Pacifique",
+  crew:[["GEORGE FRANCIS DEVLIN","AOM3c USNR · mitrailleur-maîtrisant ; les registres le recensent comme Robert F. Harmon (engagé mineur)"],["WALTER REED PARPART","ARM3c USNR · radiotélégraphiste de bord, 714-19-16"]],
+  note:"Appareil du leader. Toutes les conversations consignées au procès-verbal passaient par le FT-28."},
+ {ft:"FT-36",bu:"46094",type:"TBM-1E",eng:"66287",pilot:"Capitaine Edward Joseph Powers Jr.",pr:"USMC · 09789 · élève-pilote (VTB advanced training)",
+  crew:[["HOWELL ORRIN THOMPSON","SSgt USMCR · mitrailleur, 499181"],["GEORGE RICHARD PAONESSA","Sgt USMC · radiographe, 805639"]],
+  note:"Son indicatif s’entend dans l’un des premiers échanges avec Taylor, quand celui-ci signale « deux compas hors service »."},
+ {ft:"FT-3",bu:"45714",type:"TBM-1C",eng:"34619",pilot:"Enseigne Joseph Tipton Bossi",pr:"USNR · A1 · 470677 · élève-pilote",
+  crew:[["HERMAN ARTHUR THELANDER","S1c USNR · mitrailleur, 758-44-37"],["BURT EDWARD BALUK JR.","S1c USNR · radiographe, 714-91-50"]],
+  note:"Les deux membres d’équipage sont des hommes de troupe de la réserve navale (S1c, USNR). Baluk Jr. — de Bloomfield, New Jersey."},
+ {ft:"FT-117",bu:"73209",type:"TBM-1C",eng:"34191",pilot:"Capitaine George William Stivers Jr.",pr:"USMC · 010959",
+  crew:[["ROBERT FRANCIS GALLIVAN","Sgt USMC · mitrailleur/bombardier, 359343"],["ROBERT PETER GRUEBEL","Pvt USMCR · radiographe, 563782"]],
+  note:"Gallivan avait, en décembre 1945, suivi la NAS Miami et se préparait comme radiographe/bombardier."},
+ {ft:"FT-81",bu:"46325",type:"TBM-1C",eng:"63207",pilot:"Sous-lieutenant Forrest James Gerber",pr:"USMCR · 047223",
+  crew:[["WILLIAM EARL LIGHTFOOT","PFC USMCR · radiographe, 519803"]],
+  note:"Seul appareil avec un seul membre d’équipage : le caporal Allan Cosnar a demandé à être relevé du vol et est resté au sol."},
+ {ft:"PBM-59225",bu:"59225",type:"Martin PBM-5 Mariner",eng:"—",pilot:"Lieutenant (jg) Walter G. Jeffrey",pr:"USN · appareil de recherche-sauvetage « Training 49 »",
+  crew:[["HARRIE G. CONE","LTJG USN · second pilote"],["ROGER M. ALLEN / LLOYD A. ELIASON / CHARLES D. ARCENEAUX","Ensign USN · trois pilotes embarqués"],["ROBERT C. CAMERON","RM3 · radio"],["W. D. CARGILL SR. · J. F. JORDAN · J. T. MENENDEZ · P. B. NEEMAN · J. F. OSTERHELD · D. E. PETERSON · A. J. ZYWICKI","officiers mariniers et spécialistes du bord"]],
+  note:"Disparu 23 minutes après le décollage. Surnom du type — « réservoir d’essence volant »."}
+];
+
+/* --------- trouvailles --------- */
+const FINDS = [
+ {yr:"05.12.45",t:"Rien n’a été trouvé",d:"Ni débris, ni corps, ni nappe attribués aux cinq « Avengers » — ni cette nuit-là, ni les cinq jours suivants.",k:"none"},
+ {yr:"06—10.45",t:"Des dizaines d’observations fausses",d:"Fusées, radeaux, « gilets de sauvetage » — levés l’un après l’autre ; on n’a trouvé que d’anciens appareils coulés et des déchets étrangers.",k:"none"},
+ {yr:"1986",t:"Débris d’un Avenger au large de la Floride",d:"Découvert par hasard pendant la recherche des débris de la navette « Challenger ». Aucun rapport avec le vol 19.",k:"no"},
+ {yr:"1989 / 90",t:"Relevage d’un TBM près de Cape Canaveral",d:"Project 19 de J. Myhre. Le type concorde, pas le numéro de bord.",k:"no"},
+ {yr:"13.08.1991",t:"Relevage en mer d’un TBM-1C",d:"La presse annonce « les « Avengers » sont retrouvés ». Les numéros de queue appartenaient à une autre escadrille.",k:"no"},
+ {yr:"1992",t:"Dispersion de débris",d:"Rien n’a été identifié : l’aluminium en eau salée ne conserve pas les numéros.",k:"no"},
+ {yr:"2004",t:"Le BuNo 23990 est lu",d:"Le bathyscaphe de G. Hawkes : l’appareil disparu le 9 octobre 1943, équipage rescapé. Pas le vol 19.",k:"no"},
+ {yr:"2012 / 14",t:"La plaque des Everglades",d:"L’épave prise pour l’avion de Taylor s’est révélée un TBM-3E du lieutenant R. N. Wachob (1947).",k:"no"},
+ {yr:"années 2010 — 2020",t:"AUV et sonars multifaisceaux",d:"Les carrés du banc des Bahamas jusqu’à 29 N 79 W rescouentés. La NOAA et la Navy : aucune confirmation.",k:"pmc"},
+ {yr:"2023—24",t:"Vérification des « trouvailles » des réseaux sociaux",d:"Les militaires ont réexaminé plusieurs signalements de « formes d’avions type Avenger ». Bilan : formes naturelles ou déchets d’après-guerre.",k:"pmc"}
+];
+
+/* --------- hypothèses --------- */
+const THEORIES = [
+ {n:"01",t:"Épuisement du carburant et amerrissage dans la tempête",w:92,weak:false,
+  onel:"La version la plus ennuyeuse et la mieux documentée : 10 gallons pour cinq appareils, ce sont des minutes.",
+  say:"Les « Avengers » se sont posés sur l’eau là où personne ne pouvait les voir, de nuit, par mer force 5.",
+  doc:"Les dernières transmissions décrivent exactement les préparatifs d’un amerrissage groupé ; l’heure calculée de la fin du carburant (≈20:00) coïncide avec la fin des ondes ; la mer du secteur est « très grosse ». Pas un seul débris remonté, parce qu’en 1945 c’était tout simplement impossible : profondeurs de 500 à 2 000 pieds.",
+  gaps:"Ni nappe de pétrole ni débris flottants trouvés dans le secteur calculé — ce qui, pour cinq avions, est étrange."},
+ {n:"02",t:"Perte des repères par le leader (version de la commission 1945–46)",w:84,weak:false,
+  onel:"Taylor a pris l’archipel des Bahamas pour Key West et mené la formation « au nord », c’est-à-dire vers l’Atlantique.",
+  say:"Une erreur de navigation, pas de technique : le compas pouvait être en ordre, la représentation de la position — non.",
+  doc:"Board of Investigation : « erreur / désorientation du leader ». Une reconstitution ultérieure a montré qu’à 16:00 la section était exactement au point prévu — l’erreur ne portait pas sur le pilotage, mais sur l’identification de la terre. Le cap 270° que réclamaient les élèves-pilotes et qui était l’ordre pour les perdus les aurait menés en Floride en 10–20 minutes.",
+  gaps:"La formule a été retirée du dossier à la révision (1946–1949) : la Navy n’avait aucune preuve d’« erreur » — ni corps, ni machines, ni enregistrements d’instruments."},
+ {n:"03",t:"Panne simultanée des deux compas",w:52,weak:false,
+  onel:"Affirmée au dossier, mais confirmée par personne — et elle n’explique presque pas une erreur de plus de 90°.",
+  say:"« Mes deux compas sont hors service » — citation directe de Taylor dans les ondes.",
+  doc:"La déclinaison magnétique du secteur est de ~5–6° W, les variations au cours du vol — des fractions de degré ; aucune anomalie ne donne un virage d’un quart de rose. La commission n’a pas établi de cause technique à la panne, et la demande de remplacement d’un compas avant le départ relève des récits tardifs, pas des documents.",
+  gaps:"Pourquoi, avec des compas « morts », Taylor annonçait si sûrement les caps 030/090/270 — une énigme ; et il n’a presque pas utilisé l’estime (temps × vitesse + soleil)."},
+ {n:"04",t:"Météo, crépuscule précoce et dérive du vent",w:76,weak:false,
+  onel:"Front, plafond 800–1 200 pieds, vent de 45–50 nœuds, coucher du soleil à 17:44.",
+  say:"La mer et le ciel ont emporté les repères, et la chance de survivre.",
+  doc:"Les bulletins du 5 décembre confirment aussi bien la dégradation que la forte dérive de sud-ouest : Myhre estime que c’est elle qui a permis à une partie de la section d’atteindre la côte de Floride. Les pétroliers signalaient « mer forte et vent violent » précisément au nord-est des Bahamas. Une recherche de nuit dans de telles conditions était impossible en 1945.",
+  gaps:"La météo explique la mort et l’impunité de l’erreur, mais pas pourquoi toutes les traces ont disparu, radeaux et fusées comprises."},
+ {n:"05",t:"Perte du PBM-5 par explosion de vapeurs",w:78,weak:false,
+  onel:"La seule partie du dossier où il y a à la fois un observateur, le radar et la concordance des coordonnées.",
+  say:"Le « réservoir d’essence volant » a pris feu en vol 23 minutes après le décollage.",
+  doc:"SS Gaines Mills : gerbe de flammes jusqu’à 100 pieds, combustion de 10 minutes, nappe de pétrole. USS Solomons : la cible disparaît du radar au même point. Le type PBM-5 avait des problèmes connus de vapeurs de carburant dans le fuselage, et à bord l’interdiction de fumer était stricte — la transcription de la commission y consacre des pages.",
+  gaps:"La vérification avant vol n’avait rien détecté ; la cause exacte n’est toujours pas établie."},
+ {n:"06",t:"Le « Triangle des Bermudes »",w:8,weak:true,
+  onel:"Pas un seul document qui exigerait une explication surnaturelle.",
+  say:"Anomalie, « eau blanche », disparition sans trace, lumières mystérieuses.",
+  doc:"Rien de tout cela ne figure au procès-verbal de 1945. Le terme est né en 1964 (Gaddis), est devenu le livre de Berlitz en 1974 et a été démonté par Kusche en 1975 : une partie des « faits » est inventée, une partie — des citations déformées. La Navy l’écrit noir sur blanc dans son histoire officielle : rien de paranormal au dossier — compas, carburant, météo, facteur humain.",
+  gaps:"Le rôle du mythe dans l’affaire réelle est exactement un : à cause de lui, pendant quatre-vingts ans, personne n’a pu désigner calmement un secteur de recherche."}
+];
+/* =========================================================
+   NOYAU
+   ========================================================= */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+const RM = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const store = {
+  get visited() { try { return JSON.parse(localStorage.getItem('f19v') || '{}'); } catch (e) { return {}; } },
+  set visited(v) { try { localStorage.setItem('f19v', JSON.stringify(v)); } catch (e) {} }
+};
+
+const state = { page: 'deck', mode: 'flight', idx: 0, filter: 'all', playing: null };
+const list = () => (state.mode === 'flight' ? FLIGHT : AFTER);
+
+/* ---------- routeur des pages ---------- */
+function setPage(name, push) {
+  if (!$('#p-' + name)) name = 'deck';
+  state.page = name;
+  $$('.page').forEach(p => p.classList.toggle('on', p.id === 'p-' + name));
+  $$('#tabs button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.page === name)));
+  if (push !== false) { try { history.replaceState(null, '', '#' + name); } catch (err) { location.hash = name; } }
+  window.scrollTo({ top: 0, behavior: RM ? 'auto' : 'smooth' });
+  activateReveals($('#p-' + name));
+  if (name === 'map') replayRoute();
+  if (name === 'theories') fillBars();
+  if (name === 'deck') startScope(); else stopScope();
+}
+function activateReveals(root) {
+  if (!root) return;
+  let d = 0;
+  $$('.reveal', root).forEach(el => {
+    el.style.setProperty('--d', (d++) * 55 + 'ms');
+    requestAnimationFrame(() => el.classList.add('in'));
+  });
+  $$('[data-count]', root).forEach(el => { if (!el.dataset.done) { el.dataset.done = '1'; countUp(el); } });
+}
+$('#tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setPage(b.dataset.page); });
+
+/* ---------- compteurs numériques ---------- */
+function countUp(el) {
+  const target = +el.dataset.count, pre = el.dataset.prefix || '', suf = el.dataset.suffix || '';
+  const t0 = performance.now(), dur = 1200;
+  const fmt = n => (target >= 10000 ? n.toLocaleString('fr-FR').replace(/\u00a0/g, ' ') : n);
+  if (RM) { el.textContent = pre + fmt(target) + suf; return; }
+  (function step(t) {
+    const p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 3);
+    el.textContent = pre + fmt(Math.round(target * e)) + suf;
+    if (p < 1) requestAnimationFrame(step);
+  })(t0);
+}
+
+/* ---------- progression de lecture ---------- */
+const bar = $('#progress');
+addEventListener('scroll', () => {
+  const h = document.documentElement.scrollHeight - innerHeight;
+  bar.style.width = (h > 0 ? Math.min(100, (scrollY / h) * 100) : 0) + '%';
+}, { passive: true });
+
+/* =========================================================
+   FOND : pluie dérivante
+   ========================================================= */
+(function weather() {
+  const cv = $('#weather'), cx = cv.getContext('2d');
+  let w = 0, h = 0, drops = [], raf = 0;
+  function resize() {
+    const dpr = Math.min(2, devicePixelRatio || 1);
+    w = cv.width = innerWidth * dpr; h = cv.height = innerHeight * dpr;
+    cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    drops = Array.from({ length: Math.min(120, Math.round(innerWidth / 12)) }, () => ({
+      x: Math.random() * innerWidth, y: Math.random() * innerHeight,
+      l: 8 + Math.random() * 26, s: .6 + Math.random() * 2.1, a: .04 + Math.random() * .12
+    }));
+  }
+  function frame() {
+    cx.clearRect(0, 0, innerWidth, innerHeight);
+    for (const d of drops) {
+      d.x += d.s * 1.9; d.y += d.s * .55;
+      if (d.x > innerWidth + 40) { d.x = -30; d.y = Math.random() * innerHeight; }
+      if (d.y > innerHeight + 40) d.y = -20;
+      cx.strokeStyle = 'rgba(168,214,231,' + d.a + ')';
+      cx.lineWidth = 1;
+      cx.beginPath(); cx.moveTo(d.x, d.y); cx.lineTo(d.x - d.l * .8, d.y - d.l * .28); cx.stroke();
+    }
+    raf = requestAnimationFrame(frame);
+  }
+  resize(); addEventListener('resize', resize, { passive: true });
+  if (!RM) frame(); else { cx.clearRect(0, 0, innerWidth, innerHeight); }
+})();
+
+/* =========================================================
+   RADAR + INSTRUMENTS DU TABLEAU DE BORD
+   ========================================================= */
+const COAST = [[156,130],[206,170],[247,240],[306,320],[303,350],[345,415],[379,476],[358,581],[300,625],[261,644],[303,663],[140,705]];
+const ISLES = [[560,486,52,13,-16],[648,470,24,9,-24],[486,586,16,7,-70],[774,500,26,12,-58],[812,566,18,8,-20],[760,720,24,10,-30],[690,640,20,30,10]];
+const SEQ = ['dep','bomb','n346','keys','gulf','east10','west270','last','fading'];
+const scope = $('#scope'); const sc = scope.getContext('2d');
+let sweep = -Math.PI / 3, scopeRaf = 0;
+const W = scope.width, H = scope.height;
+const mx = x => (x / 1000) * W, my = y => (y / 800) * (H - 40) + 20;
+
+function routePoint(p) {
+  const pts = SEQ.map(k => [mx(MAPNODES[k].x), my(MAPNODES[k].y)]);
+  let total = 0; const seg = [];
+  for (let i = 1; i < pts.length; i++) { const d = Math.hypot(pts[i][0]-pts[i-1][0], pts[i][1]-pts[i-1][1]); seg.push(d); total += d; }
+  let want = total * Math.max(0, Math.min(1, p)), acc = 0;
+  for (let i = 0; i < seg.length; i++) {
+    if (acc + seg[i] >= want) { const t = (want - acc) / seg[i];
+      return { x: pts[i][0] + (pts[i+1][0]-pts[i][0])*t, y: pts[i][1] + (pts[i+1][1]-pts[i][1])*t,
+               hdg: (Math.atan2(pts[i+1][0]-pts[i][0], -(pts[i+1][1]-pts[i][1])) * 180/Math.PI + 360) % 360 };
+    }
+    acc += seg[i];
+  }
+  const n = pts.length - 1;
+  return { x: pts[n][0], y: pts[n][1], hdg: 270 };
+}
+function drawScope() {
+  const ev = FLIGHT[state.idx] || FLIGHT[0];
+  const p = state.idx / (FLIGHT.length - 1);
+  const pos = routePoint(p);
+  sc.clearRect(0, 0, W, H);
+  /* l'eau */
+  const g = sc.createRadialGradient(W/2, H/2, 20, W/2, H/2, W*0.62);
+  g.addColorStop(0, '#0a2c38'); g.addColorStop(1, '#04141b');
+  sc.fillStyle = g; sc.fillRect(0, 0, W, H);
+  /* la côte */
+  sc.save();
+  sc.beginPath(); sc.moveTo(mx(-30), my(96));
+  COAST.forEach(([x,y]) => sc.lineTo(mx(x), my(y)));
+  sc.lineTo(mx(-30), my(760)); sc.closePath();
+  sc.fillStyle = 'rgba(22,72,62,.85)'; sc.fill();
+  sc.strokeStyle = 'rgba(103,201,163,.42)'; sc.lineWidth = 1.2; sc.stroke();
+  ISLES.forEach(([x,y,rx,ry,r]) => {
+    sc.beginPath(); sc.ellipse(mx(x), my(y), rx/W*W*0.62, ry*0.6, r*Math.PI/180, 0, 7);
+    sc.fillStyle = 'rgba(22,72,62,.8)'; sc.fill(); sc.stroke();
+  });
+  sc.restore();
+  /* grille et cercles */
+  sc.strokeStyle = 'rgba(105,175,196,.16)'; sc.lineWidth = 1;
+  for (let r = 46; r < 240; r += 46) { sc.beginPath(); sc.arc(mx(520), my(400), r, 0, 7); sc.stroke(); }
+  sc.beginPath(); sc.moveTo(mx(520)-230, my(400)); sc.lineTo(mx(520)+230, my(400));
+  sc.moveTo(mx(520), my(400)-230); sc.lineTo(mx(520), my(400)+230); sc.stroke();
+  /* balayage */
+  const cxr = mx(520), cyr = my(400);
+  const grad = sc.createLinearGradient(cxr, cyr, cxr + Math.cos(sweep)*230, cyr + Math.sin(sweep)*230);
+  grad.addColorStop(0, 'rgba(103,201,163,.0)'); grad.addColorStop(1, 'rgba(103,201,163,.55)');
+  sc.strokeStyle = grad; sc.lineWidth = 2;
+  sc.beginPath(); sc.moveTo(cxr, cyr); sc.lineTo(cxr + Math.cos(sweep)*228, cyr + Math.sin(sweep)*228); sc.stroke();
+  sc.save(); sc.translate(cxr, cyr); sc.rotate(sweep);
+  const fan = sc.createLinearGradient(0,0,228,0);
+  fan.addColorStop(0,'rgba(103,201,163,.16)'); fan.addColorStop(1,'rgba(103,201,163,0)');
+  sc.fillStyle = fan; sc.beginPath(); sc.moveTo(0,0); sc.arc(0,0,228,-0.5,0); sc.closePath(); sc.fill(); sc.restore();
+  /* gisement HFDF */
+  if (state.idx >= 8) {
+    sc.setLineDash([4,4]); sc.strokeStyle = 'rgba(209,69,47,.6)';
+    sc.beginPath(); sc.arc(mx(525), my(260), 46, 0, 7); sc.stroke(); sc.setLineDash([]);
+    sc.fillStyle = '#d1452f'; sc.fillRect(mx(525)-3, my(260)-3, 6, 6);
+    sc.font = '600 9px "IBM Plex Mono", monospace'; sc.fillStyle = 'rgba(255,180,168,.9)';
+    sc.fillText('29N 79W', mx(525) + 12, my(260) - 10);
+  }
+  /* route */
+  sc.beginPath(); sc.strokeStyle = 'rgba(242,165,42,.5)'; sc.lineWidth = 1.6;
+  SEQ.forEach((k, i) => { const X = mx(MAPNODES[k].x), Y = my(MAPNODES[k].y); i ? sc.lineTo(X, Y) : sc.moveTo(X, Y); });
+  sc.stroke();
+  /* la section */
+  const lost = state.idx >= 12;
+  const offsets = [[0,0],[-24,10],[24,10],[-46,20],[46,20]];
+  offsets.forEach(([ox, oy], i) => {
+    const a = (pos.hdg - 180) * Math.PI / 180;
+    const x = pos.x + ox * Math.cos(a) - oy * Math.sin(a), y = pos.y + ox * Math.sin(a) + oy * Math.cos(a);
+    const ang = Math.atan2(y - cyr, x - cxr);
+    let d = Math.abs(((sweep - ang) % (Math.PI*2) + Math.PI*3) % (Math.PI*2) - Math.PI);
+    const glow = Math.max(0, 1 - d * 2.4);
+    sc.beginPath(); sc.arc(x, y, lost ? 2.4 : 3.6, 0, 7);
+    sc.fillStyle = lost ? 'rgba(209,69,47,' + (0.25 + glow*.4) + ')' : 'rgba(242,165,42,' + (0.55 + glow*.45) + ')';
+    sc.fill();
+    if (!lost && glow > .1) { sc.beginPath(); sc.arc(x, y, 3.6 + glow * 9, 0, 7); sc.fillStyle = 'rgba(242,165,42,' + glow*.16 + ')'; sc.fill(); }
+  });
+  if (state.idx >= 13) { /* l'hydravion PBM */
+    const pb = [mx(303 + (328-303)*Math.min(1,(state.idx-13)/2)), my(350 + (262-350)*Math.min(1,(state.idx-13)/2))];
+    sc.beginPath(); sc.arc(pb[0], pb[1], 3.2, 0, 7); sc.fillStyle = '#8fd0ff'; sc.fill();
+    if (state.idx >= 15) {
+      sc.beginPath(); sc.arc(mx(328), my(262), 12, 0, 7);
+      sc.fillStyle = 'rgba(255,138,114,.35)'; sc.fill();
+      sc.font = '600 9px "IBM Plex Mono", monospace'; sc.fillStyle = '#ff8a72';
+      sc.fillText('EXPLOSION 19:50', mx(328) + 16, my(262) + 4);
+    }
+  }
+  /* libellés */
+  sc.font = '500 10px "IBM Plex Mono", monospace'; sc.fillStyle = 'rgba(127,160,173,.85)';
+  sc.fillText('OSCILLO · SECTEUR DE RECHERCHE · 1945', 14, 20);
+  sc.fillStyle = ev.crit ? '#ff8a72' : 'rgba(201,160,88,.9)';
+  sc.fillText((ev.clock || '') + ' · ' + ev.title.toUpperCase(), 14, H - 14);
+}
+function loopScope() { sweep += 0.016; drawScope(); scopeRaf = requestAnimationFrame(loopScope); }
+function startScope() { if (scopeRaf) return; if (RM) { drawScope(); return; } loopScope(); }
+function stopScope() { if (scopeRaf) cancelAnimationFrame(scopeRaf); scopeRaf = 0; }
+document.addEventListener('visibilitychange', () => document.hidden ? stopScope() : (state.page === 'deck' && startScope()));
+
+/* ---------- recalcul des instruments ---------- */
+function mins(t) { const [h, m] = t.split(':').map(Number); return h * 60 + m; }
+function applyHero(i, type) {
+  state.idx = i;
+  const ev = FLIGHT[i];
+  $('#hero-clock').textContent = ev.clock;
+  const sl = $('#scrub'); sl.value = i;
+  sl.style.setProperty('--fill', (i / (FLIGHT.length - 1) * 100) + '%');
+  /* carburant */
+  const el = Math.max(0, mins(ev.clock) - mins('14:10'));
+  const fuel = Math.max(0, Math.round(100 - (el / 300) * 100));
+  const isPbm = (ev.node || '').indexOf('pbm') === 0;
+  const f = isPbm ? 96 : fuel;
+  $('#g-fuel').textContent = f + '%';
+  $('#g-fuelbar').style.clipPath = 'inset(0 ' + (100 - f) + '% 0 0)';
+  $('#g-fuel-sub').textContent = isPbm ? 'PBM-59225 : réserve de 12 heures' :
+    'reste ≈ ' + Math.floor(Math.max(0, 300 - el) / 60) + ' h ' + (Math.max(0, 300 - el) % 60) + ' min';
+  /* cap */
+  let hdg = 91;
+  if (isPbm) hdg = 45;
+  else { const p = routePoint(i / (FLIGHT.length - 1)); hdg = Math.round(p.hdg / 5) * 5; }
+  if (ev.id === 'f01') hdg = 91;
+  $('#g-hdg').textContent = String(hdg).padStart(3, '0') + '°';
+  $('#compass').style.transform = 'rotate(' + (-hdg) + 'deg)';
+  /* altitude */
+  const altEl = $('#g-alt'), altSub = $('#g-alt-sub');
+  let alt = '1 000 ft', sub = 'altitude d’entraînement · mer force 5';
+  if (isPbm) { alt = '1 800 ft'; sub = 'PBM-5 « Training 49 » · recherche'; }
+  if (i >= 10) { alt = '600 ft'; sub = 'sous les nuages · front d’averses'; }
+  if (i >= 11) { alt = '— — —'; sub = 'après 19:04, plus aucun contact'; }
+  if (i >= 15 && isPbm) { alt = '— — —'; sub = 'cible disparue du radar du Solomons'; }
+  altEl.textContent = alt; altSub.textContent = sub;
+  altEl.classList.toggle('red', i >= 10);
+  /* appareils en vol */
+  const al = $('#g-alive'), als = $('#g-alive-sub');
+  if (i <= 10) { al.textContent = '5 / 5'; al.classList.remove('red'); als.textContent = 'FT-28 · 3 · 36 · 81 · 117'; }
+  else if (i === 11) { al.textContent = '5 → 0'; al.classList.add('red'); als.textContent = 'préparation d’un amerrissage groupé'; }
+  else { al.textContent = '0 / 5'; al.classList.add('red'); als.textContent = 'aux ondes : seulement « FT… FT… »'; }
+  if (i >= 13 && i <= 14) als.textContent = 'en vol : PBM-59225, 13 hommes';
+  if (i >= 15) als.textContent = 'en vol : 0 · sur l’eau : 0';
+  /* texte radio */
+  typeTranscript(ev);
+  drawScope();
+}
+const txLine = $('#tx-line');
+let typeTimer = 0;
+function typeTranscript(ev) {
+  const q = (ev.quotes && ev.quotes[0]) || null;
+  const who = q ? q.who : 'SOL';
+  const txt = q ? q.text : (ev.lead || ev.title);
+  clearInterval(typeTimer);
+  if (RM) { txLine.innerHTML = '<span class="who">' + who + ':</span> ' + txt + (q && q.orig ? '<span class="orig">' + q.orig + '</span>' : ''); return; }
+  let n = 0;
+  txLine.innerHTML = '<span class="who">' + who + ':</span> <span class="t"></span><span class="cursor">&nbsp;</span>';
+  const tgt = $('.t', txLine);
+  typeTimer = setInterval(() => {
+    n += 2; tgt.textContent = txt.slice(0, n);
+    if (n >= txt.length) { clearInterval(typeTimer);
+      if (q && q.orig) { const s = document.createElement('span'); s.className = 'orig'; s.textContent = q.orig; txLine.appendChild(s); } }
+  }, 16);
+}
+$('#scrub').addEventListener('input', e => applyHero(+e.target.value));
+let heroTimer = 0;
+$('#hero-play').addEventListener('click', e => {
+  if (heroTimer) { clearInterval(heroTimer); heroTimer = 0; e.currentTarget.textContent = '▶ Heure du vol'; return; }
+  e.currentTarget.textContent = '❚❚ Pause';
+  if (state.idx >= FLIGHT.length - 1) applyHero(0);
+  heroTimer = setInterval(() => {
+    if (state.idx >= FLIGHT.length - 1) { clearInterval(heroTimer); heroTimer = 0; $('#hero-play').textContent = '▶ Heure du vol'; return; }
+    applyHero(state.idx + 1);
+  }, 2100);
+});
+$('#hero-open').addEventListener('click', () => { setPage('timeline'); setTimeout(() => { goMode('flight'); jumpTo(state.idx); }, 60); });
+
+/* =========================================================
+   CHRONOLOGIE
+   ========================================================= */
+const rail = $('#rail'), fill = $('#tl-fill');
+function catColor(c) { return { 'décollage': 'var(--green)', 'navigation': 'var(--amber)', 'radio': 'var(--brass-hi)', 'météo': '#8fd0ff', 'recherche': 'var(--signal)', 'document': '#c9b7a0', 'mythe': '#9db7c4' }[c] || 'var(--brass)'; }
+function visible() { const d = list(); return state.filter === 'all' ? d.map((e, i) => i) : d.map((e, i) => i).filter(i => d[i].cat === state.filter); }
+
+function renderRail() {
+  const data = list(), vis = new Set(visible());
+  rail.innerHTML = data.map((ev, n) => {
+    const short = state.mode === 'flight' ? ev.clock : ev.clock;
+    return '<div class="axis' + (vis.has(n) ? '' : ' hidden') + (ev.crit ? ' crit' : '') + (store.visited[ev.id] ? ' read' : '') +
+      '" data-n="' + n + '" role="option" tabindex="-1" aria-label="' + ev.clock + ' ' + ev.title + '">' +
+      '<span class="stem"></span><span class="tick"></span>' +
+      '<div class="tm">' + short + '</div>' +
+      '<div class="cat" style="color:' + catColor(ev.cat) + '">' + ev.cat + '</div>' +
+      '<div class="bd"><h3>' + ev.title + '</h3><p>' + ev.lead + '</p>' +
+      '<div class="more">Ouvrir la fiche →</div></div></div>';
+  }).join('');
+  const tot = data.length;
+  $('#tl-total').textContent = String(tot).padStart(2, '0');
+  const sel = $('#tl-jump');
+  sel.innerHTML = data.map((ev, n) => '<option value="' + n + '">' + ev.clock + ' — ' + ev.title + '</option>').join('');
+  renderChips();
+  setStatus();
+  const v = visible();
+  if (!v.includes(state.idx)) state.idx = v.length ? v[0] : 0;
+  jumpTo(Math.min(state.idx, tot - 1), false);
+}
+function renderChips() {
+  const cats = ['tout', ...new Set(list().map(e => e.cat))];
+  $('#tl-chips').innerHTML = cats.map(c => '<button class="chip" data-f="' + (c === 'tout' ? 'all' : c) + '" aria-pressed="' +
+    (state.filter === (c === 'tout' ? 'all' : c)) + '">' + c + '</button>').join('');
+}
+$('#tl-chips').addEventListener('click', e => {
+  const b = e.target.closest('.chip'); if (!b) return;
+  state.filter = b.dataset.f; state.idx = 0; renderRail();
+});
+function jumpTo(n, focus) {
+  const data = list(); n = Math.max(0, Math.min(data.length - 1, n));
+  state.idx = n;
+  const node = rail.querySelector('.axis[data-n="' + n + '"]');
+  if (node) {
+    const left = node.offsetLeft - rail.clientWidth / 2 + node.clientWidth / 2;
+    rail.scrollTo({ left, behavior: RM ? 'auto' : 'smooth' });
+    if (focus !== false) node.focus({ preventScroll: true });
+  }
+  $$('.axis', rail).forEach(a => a.classList.toggle('active', +a.dataset.n === n));
+  $('#tl-idx').textContent = String(n + 1).padStart(2, '0');
+  $('#tl-jump').value = n;
+}
+function syncFill() {
+  const max = rail.scrollWidth - rail.clientWidth;
+  fill.style.width = (max > 4 ? (rail.scrollLeft / max) * 100 : 0) + '%';
+}
+rail.addEventListener('scroll', () => {
+  syncFill();
+  const mid = rail.scrollLeft + rail.clientWidth / 2;
+  let best = state.idx, bd = 1e9;
+  $$('.axis', rail).forEach(a => { const d = Math.abs(a.offsetLeft + a.clientWidth / 2 - mid); if (d < bd) { bd = d; best = +a.dataset.n; } });
+  if (best !== state.idx) {
+    state.idx = best;
+    $$('.axis', rail).forEach(a => a.classList.toggle('active', +a.dataset.n === best));
+    $('#tl-idx').textContent = String(best + 1).padStart(2, '0');
+    $('#tl-jump').value = best;
+    if (state.mode === 'flight') applyHero(best, 'quiet');
+  }
+}, { passive: true });
+rail.addEventListener('click', e => { const a = e.target.closest('.axis'); if (a) openEvent(+a.dataset.n); });
+rail.addEventListener('keydown', e => {
+  if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openEvent(state.idx); }
+});
+/* défilement à la molette + glisser */
+rail.addEventListener('wheel', e => {
+  if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) { e.preventDefault(); rail.scrollLeft += e.deltaY; }
+}, { passive: false });
+let drag = null;
+rail.addEventListener('pointerdown', e => {
+  if (e.button !== 0) return;
+  drag = { x: e.clientX, s: rail.scrollLeft, moved: 0 };
+  rail.classList.add('drag'); rail.setPointerCapture(e.pointerId);
+});
+rail.addEventListener('pointermove', e => {
+  if (!drag) return;
+  const dx = e.clientX - drag.x; drag.moved = Math.max(drag.moved, Math.abs(dx));
+  rail.scrollLeft = drag.s - dx;
+});
+const endDrag = e => { if (drag && drag.moved > 6 && rail.querySelector) { rail.dataset.sup = '1'; setTimeout(() => rail.dataset.sup = '', 60); } drag = null; rail.classList.remove('drag'); };
+rail.addEventListener('pointerup', endDrag); rail.addEventListener('pointercancel', endDrag);
+rail.addEventListener('click', e => { if (rail.dataset.sup === '1') { e.stopPropagation(); e.preventDefault(); } }, true);
+
+$('#tl-prev').addEventListener('click', () => jumpTo(state.idx - 1));
+$('#tl-next').addEventListener('click', () => jumpTo(state.idx + 1));
+$('#tl-jump').addEventListener('change', e => { jumpTo(+e.target.value); openEvent(+e.target.value); });
+document.addEventListener('keydown', e => {
+  if ($('#pop').classList.contains('on')) {
+    if (e.key === 'Escape') closeModal();
+    if (e.key === 'ArrowRight') { e.preventDefault(); navModal(1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); navModal(-1); }
+    return;
+  }
+  if (state.page !== 'timeline') return;
+  if (e.key === 'ArrowRight') { e.preventDefault(); jumpTo(state.idx + 1); }
+  if (e.key === 'ArrowLeft') { e.preventDefault(); jumpTo(state.idx - 1); }
+  if (e.key === 'Enter') openEvent(state.idx);
+});
+function goMode(m) {
+  state.mode = m; state.idx = 0; state.filter = 'all';
+  $('#mode-flight').setAttribute('aria-pressed', String(m === 'flight'));
+  $('#mode-after').setAttribute('aria-pressed', String(m === 'after'));
+  renderRail(); syncFill();
+}
+$('#mode-flight').addEventListener('click', () => goMode('flight'));
+$('#mode-after').addEventListener('click', () => goMode('after'));
+$('#tl-reset').addEventListener('click', () => { store.visited = {}; renderRail(); setStatus(); });
+function setStatus() {
+  const tot = list().length, done = list().filter(e => store.visited[e.id]).length;
+  $('#tl-status').innerHTML = 'Fiches consultées : <b>' + done + '</b> sur <b>' + tot + '</b>' +
+    (done === tot ? ' · dossier lu en entier' : '');
+}
+
+/* ---------- fiche surgissante ---------- */
+const pop = $('#pop'), popCard = $('#popCard');
+function eventHTML(ev) {
+  const meta = (ev.meta || []).map(m => '<li><span>' + m[0] + '</span><b>' + m[1] + '</b></li>').join('');
+  const q = (ev.quotes || []).map(x => '<div class="q"><b>' + x.who + '</b>' + x.text + (x.orig ? '<em>' + x.orig + '</em>' : '') + '</div>').join('');
+  const node = ev.node && MAPNODES[ev.node];
+  return '<div class="card-hd">' +
+    '<div><div class="when">' + (ev.date || '') + '</div><div class="big" id="pop-title">' + ev.clock + '</div></div>' +
+    '<div class="cat" style="border-color:' + catColor(ev.cat) + ';color:' + catColor(ev.cat) + '">' + ev.cat + '</div>' +
+    '<button class="close" id="popClose" aria-label="Fermer">✕</button></div>' +
+    '<div class="card-bd"><div class="lead">' + ev.title + '</div>' +
+    '<p class="txt">' + ev.body + '</p>' +
+    (q ? '<div class="tape"><div class="cap">Échanges radio · transcription des stations côtières</div>' + q + '</div>' : '') +
+    (meta ? '<ul class="meta">' + meta + '</ul>' : '') +
+    ((ev.ok && ev.ok.length) || (ev.no && ev.no.length) ?
+      '<div class="split"><div class="ok"><h4>Ce qui est établi avec certitude</h4><ul>' + (ev.ok || []).map(x => '<li>' + x + '</li>').join('') + '</ul></div>' +
+      '<div class="no"><h4>Ce qui manque au dossier</h4><ul>' + (ev.no || []).map(x => '<li>' + x + '</li>').join('') + '</ul></div></div>' : '') +
+    (node ? '<p class="txt" style="margin-top:18px;font-family:var(--mono);font-size:11.5px;color:var(--dim)">◈ ' + node.l + ' — voir sur la carte</p>' : '') +
+    '</div>' +
+    '<div class="card-ft"><span class="src">Source : ' + (ev.src || 'synthèse d’après des sources publiques') + '</span>' +
+    (node ? '<button class="btn ghost" id="popMap">Voir sur la carte</button>' : '') +
+    '<button class="btn ghost" id="popPrev">◀ Retour</button><button class="btn" id="popNext">Suivant ▶</button></div>';
+}
+let modalN = 0;
+function openEvent(n) {
+  const data = list(); n = Math.max(0, Math.min(data.length - 1, n));
+  const ev = data[n]; modalN = n;
+  popCard.innerHTML = eventHTML(ev);
+  pop.classList.add('on'); document.body.style.overflow = 'hidden';
+  $('#popClose').addEventListener('click', closeModal);
+  $('#popNext').addEventListener('click', () => navModal(1));
+  $('#popPrev').addEventListener('click', () => navModal(-1));
+  const pm = $('#popMap'); if (pm) pm.addEventListener('click', () => { closeModal(); setPage('map'); setTimeout(() => focusNode(ev.node), 320); });
+  store.visited[ev.id] = 1;
+  const ax = rail.querySelector('.axis[data-n="' + n + '"]'); if (ax) ax.classList.add('read');
+  setStatus();
+  popCard.scrollTop = 0;
+  setTimeout(() => $('#popClose').focus(), 40);
+}
+function navModal(d) {
+  const data = list();
+  let n = modalN + d;
+  if (n < 0 || n > data.length - 1) { closeModal(); return; }
+  openEvent(n); jumpTo(n, false);
+}
+function closeModal() { pop.classList.remove('on'); document.body.style.overflow = ''; }
+pop.addEventListener('click', e => { if (e.target === pop) closeModal(); });
+
+/* lecture automatique */
+$('#tl-play').addEventListener('click', e => {
+  if (state.playing) { clearInterval(state.playing); state.playing = null; e.currentTarget.textContent = '▶ Lecture auto'; e.currentTarget.removeAttribute('aria-pressed'); return; }
+  e.currentTarget.textContent = '❚❚ Arrêter'; e.currentTarget.setAttribute('aria-pressed', 'true');
+  const step = () => {
+    const data = list();
+    if (state.idx >= data.length - 1) { clearInterval(state.playing); state.playing = null; $('#tl-play').textContent = '▶ Lecture auto'; $('#tl-play').removeAttribute('aria-pressed'); closeModal(); return; }
+    jumpTo(state.idx + 1, false);
+    setTimeout(() => { if (state.playing) openEvent(state.idx); }, 480);
+  };
+  step();
+  state.playing = setInterval(step, 5200);
+});
+rail.addEventListener('pointerdown', () => { if (state.playing) { clearInterval(state.playing); state.playing = null; $('#tl-play').textContent = '▶ Lecture auto'; } });
+
+/* =========================================================
+   CARTE
+   ========================================================= */
+(function mapInit() {
+  const g = $('#nodes');
+  g.innerHTML = Object.keys(MAPNODES).map(k => {
+    const n = MAPNODES[k];
+    return '<g class="leg" data-node="' + k + '" tabindex="0" role="button" aria-label="' + n.l + '">' +
+      '<circle class="rn" cx="' + n.x + '" cy="' + n.y + '" r="5.5" fill="#c9a058" stroke="#05161d" stroke-width="1.4"/>' +
+      '<circle cx="' + n.x + '" cy="' + n.y + '" r="15" fill="transparent"/></g>';
+  }).join('');
+  $('#node-jump').innerHTML = ['dep','bomb','n346','keys','gulf','east10','west270','fix','last','fading','pbm-up','pbm-fire']
+    .map(k => '<button class="chip" data-node="' + k + '">' + (FLIGHT.find(e => e.node === k) || { clock: MAPNODES[k].l.split(' ·')[0] }).clock + '</button>').join('');
+
+  const tip = $('#tip'), box = $('.chart-box');
+  function showTip(k, px, py) {
+    const n = MAPNODES[k]; if (!n) return;
+    tip.innerHTML = '<b>' + n.l + '</b>' + n.d + '<br><span style="color:#c9a058">clic — fiche de l’événement</span>';
+    tip.style.opacity = 1;
+    const r = box.getBoundingClientRect();
+    tip.style.left = Math.min(r.width - 280, Math.max(8, px - r.left + 14)) + 'px';
+    tip.style.top = Math.max(8, py - r.top - 10) + 'px';
+  }
+  g.addEventListener('mousemove', e => { const lg = e.target.closest('.leg'); if (lg) showTip(lg.dataset.node, e.clientX, e.clientY); });
+  g.addEventListener('mouseleave', () => tip.style.opacity = 0);
+  g.addEventListener('click', e => { const lg = e.target.closest('.leg'); if (!lg) return; tip.style.opacity = 0; openFromNode(lg.dataset.node); });
+  g.addEventListener('keydown', e => { if (e.key === 'Enter') { const lg = e.target.closest('.leg'); if (lg) openFromNode(lg.dataset.node); } });
+  $('#node-jump').addEventListener('click', e => { const b = e.target.closest('[data-node]'); if (b) focusNode(b.dataset.node); });
+  $$('.layers input').forEach(cb => cb.addEventListener('change', () => {
+    const el = document.getElementById(cb.dataset.layer);
+    el.classList.toggle('layer-off', !cb.checked);
+    if (cb.dataset.layer === 'lyr-plan' && cb.checked) $('#lyr-plan').querySelectorAll('.plot').forEach(p => p.style.strokeDashoffset = 0);
+  }));
+  function openFromNode(k) {
+    const data = list(); let n = data.findIndex(ev => ev.node === k);
+    if (n < 0) { goMode('flight'); setPage('timeline'); n = FLIGHT.findIndex(ev => ev.node === k); }
+    else if (state.page !== 'timeline') setPage('timeline');
+    jumpTo(n, false); setTimeout(() => openEvent(n), 120);
+  }
+  window.focusNode = function (k) {
+    const lg = g.querySelector('[data-node="' + k + '"]'); if (!lg) return;
+    const c = lg.querySelector('.rn');
+    c.classList.remove('pulse'); void c.getBoundingClientRect(); c.classList.add('pulse');
+    setTimeout(() => c.classList.remove('pulse'), 3200);
+    const svg = $('#navchart'), r = svg.getBoundingClientRect(), vb = svg.viewBox.baseVal;
+    showTip(k, r.left + (MAPNODES[k].x / vb.width) * r.width, r.top + (MAPNODES[k].y / vb.height) * r.height);
+    setTimeout(() => tip.style.opacity = 0, 3400);
+  };
+  window.replayRoute = function () {
+    const p = $('#fact-path'); p.style.animation = 'none'; void p.offsetWidth;
+    if (!RM) p.style.animation = 'draw 3.4s cubic-bezier(.3,.7,.2,1) forwards'; else p.style.animation = 'draw .01s forwards';
+  };
+})();
+
+/* =========================================================
+   ÉQUIPAGES · TROUVAILLES · HYPOTHÈSES
+   ========================================================= */
+$('#crewGrid').innerHTML = PLANES.map((p, i) => {
+  const initials = p.pilot.split(' ').filter(w => /^[A-ZÀ-ÖØ-Þ]/.test(w)).slice(-1)[0] || 'FT';
+  return '<article class="ac reveal" style="--d:' + (i * 50) + 'ms">' +
+    '<div class="num">' + p.ft.replace(/\D/g, '') + '</div>' +
+    '<button class="toggle-btn" aria-expanded="false" data-i="' + i + '" style="width:100%;text-align:left">' +
+      '<h3>' + p.ft + '</h3>' +
+      '<div class="sub">' + p.type + ' · BuNo ' + p.bu + (p.eng !== '—' ? ' · moteur nº ' + p.eng : '') + '</div>' +
+      '<div class="pl"><b>' + p.pilot + '</b><span>' + p.pr + '</span></div>' +
+      '<div class="toggle">Composition de l’appareil <i>▾</i></div>' +
+    '</button>' +
+    '<div class="roster"><ul>' + p.crew.map(c => '<li><span class="mono-badge">' + c[0].slice(0, 1) + '</span><span><span class="nm">' + c[0] + '</span><span class="rk">' + c[1] + '</span></span></li>').join('') + '</ul></div>' +
+    '<p class="note">' + p.note + '</p></article>';
+}).join('');
+$('#crewGrid').addEventListener('click', e => {
+  const b = e.target.closest('.toggle-btn'); if (!b) return;
+  const ac = b.closest('.ac'), open = ac.classList.toggle('open');
+  b.setAttribute('aria-expanded', String(open));
+});
+
+$('#findings').innerHTML = FINDS.map(f =>
+  '<div class="frow" data-k="' + f.k + '"><div class="yr">' + f.yr + '</div>' +
+  '<div class="ttl">' + f.t + '</div><div style="font-size:13.4px;color:var(--muted)">' + f.d + '</div>' +
+  '<div class="tag ' + f.k + '">' + ({ none: 'rien', no: 'pas le bon navire', pmc: 'vérification' }[f.k]) + '</div></div>').join('');
+$('#findFilter').addEventListener('click', e => {
+  const b = e.target.closest('.chip'); if (!b) return;
+  $$('#findFilter .chip').forEach(c => c.setAttribute('aria-pressed', String(c === b)));
+  const f = b.dataset.filter;
+  $$('#findings .frow').forEach(r => { r.style.display = (f === 'all' || r.dataset.k === f) ? '' : 'none'; });
+});
+
+$('#theoryList').innerHTML = THEORIES.map((t, i) =>
+  '<div class="th" data-i="' + i + '"><button class="th-hd" aria-expanded="false">' +
+  '<div><span class="n">hypothèse ' + t.n + '</span><h3>' + t.t + '</h3><div class="oneline">' + t.onel + '</div></div>' +
+  '<div style="font-size:13px;color:#a8c5ce;line-height:1.5">«' + t.say + '»</div>' +
+  '<div class="wbar"><small>densité des indices · ' + t.w + '</small><div class="track' + (t.weak ? ' weak' : '') + '"><i data-w="' + t.w + '"></i></div></div>' +
+  '<div class="arw">›</div></button>' +
+  '<div class="th-bd"><div class="th-bd-in"><p style="color:#b6d1d9;font-size:14.6px;margin:0">' + t.doc + '</p>' +
+  '<div class="split"><div class="no" style="grid-column:1/-1"><h4>La zone d’ombre restante</h4><ul><li>' + t.gaps + '</li></ul></div></div></div></div></div>').join('');
+function fillBars() {
+  $$('#theoryList .track i').forEach(el => { setTimeout(() => { el.style.width = el.dataset.w + '%'; }, 120); });
+}
+$('#theoryList').addEventListener('click', e => {
+  const hd = e.target.closest('.th-hd'); if (!hd) return;
+  const th = hd.parentNode, open = th.classList.toggle('open');
+  hd.setAttribute('aria-expanded', String(open));
+});
+
+/* =========================================================
+   DÉMARRAGE
+   ========================================================= */
+applyHero(0);
+renderRail();
+requestAnimationFrame(syncFill);
+const fromHash = (location.hash || '').replace('#', '');
+if (fromHash && $('#p-' + fromHash)) setPage(fromHash, false); else activateReveals($('#p-deck'));
+startScope();
+addEventListener('resize', () => { syncFill(); drawScope(); }, { passive: true });
+</script>
+<script>
+/* détail UX : on met à jour le compteur de lecture au retour sur l’onglet du navigateur */
+document.addEventListener('visibilitychange', () => { if (!document.hidden) { setStatus(); syncFill(); } });
+</script>
+</body>
+</html>
